@@ -1,0 +1,7 @@
+<ModMetaData>
+  <name>WorkRoles selection sync probe</name>
+  <author>WorkRoles tests</author>
+  <packageId>tests.workroles.selectionsync</packageId>
+  <supportedVersions><li>1.6</li><li>1.7</li></supportedVersions>
+  <loadAfter><li>mnmr.workroles</li></loadAfter>
+</ModMetaData>

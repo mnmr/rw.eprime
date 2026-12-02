@@ -12,3 +12,13 @@ Klicke auf eine Rollenmarke, um nur diese Rolle genau an der vorgeschlagenen Pos
 
 <!-- l10n:b-a16f70b7ebec -->
 Die gezielte Übernahme ist die behutsamste Nutzung der Empfehlungen: Übernimm die Ideen, die dir gefallen, und ignoriere den Rest. Vorher muss nichts [angeheftet](topic:pinning) werden.
+
+<!-- l10n:shared-heading -->
+## Mehrere Kolonisten zugleich
+
+<!-- l10n:shared-list -->
+Bei mehreren gewählten Kolonisten zeigt die Liste nur die Rollen, die das Empfehlungssystem für jeden von ihnen empfiehlt und die mindestens einer noch nicht hat. Klicke auf eine Marke, um diese Rolle allen gewählten Kolonisten zuzuweisen, denen sie fehlt. Jeder Kolonist erhält sie an der Position, die das Empfehlungssystem für ihn wählen würde.
+
+<!-- l10n:shared-empty -->
+Haben die gewählten Kolonisten keine gemeinsame Empfehlung, weist die Liste darauf hin. Kolonisten auf verschiedenen Karten haben nie gemeinsame Empfehlungen.
+

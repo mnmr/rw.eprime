@@ -11,7 +11,10 @@
 # -GridClicks: fixed-width chips; clicks the first chip of the first row
 # through its states (off, always on, on) and captures each, so the chips to
 # its right can be compared for movement (baseline 1920x1080 @1.25 only).
-param([string]$Label = 'markers', [switch]$PreviewsOnly, [switch]$Tour, [switch]$GridClicks,
+# -SuppressedClick: gives every role a location rule no colonist at home
+# meets, left-clicks the first chip of the first row and requires exactly that
+# rule-suppressed assignment to change state (baseline 1920x1080 @1.25 only).
+param([string]$Label = 'markers', [switch]$PreviewsOnly, [switch]$Tour, [switch]$GridClicks, [switch]$SuppressedClick,
     [int]$Width = 1920, [int]$Height = 1080, [double]$UiScale = 1.25)
 $ErrorActionPreference = 'Stop'
 $source = [IO.Path]::GetFullPath((Join-Path $PSScriptRoot '..\..\..\..'))
@@ -59,6 +62,11 @@ try {
             Invoke-SharedGameCommand @{command='click'; x=400; y=431} | Out-Null
             Start-Sleep -Milliseconds 200; Capture "grid-click$n"
         }
+    } elseif ($SuppressedClick) {
+        'go-suppressed' | Set-Content $stageFile
+        Wait-Stage 'suppressed'; Capture 'suppressed'
+        Invoke-SharedGameCommand @{command='click'; x=400; y=431} | Out-Null
+        Start-Sleep -Milliseconds 200; Capture 'suppressed-click'
     } elseif ($PreviewsOnly) {
         'skip-previews' | Set-Content $stageFile
         Wait-Stage 'groups'

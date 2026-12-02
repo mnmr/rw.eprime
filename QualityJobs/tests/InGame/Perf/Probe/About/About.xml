@@ -1,0 +1,7 @@
+<ModMetaData>
+  <name>Quality Jobs performance probe</name>
+  <author>Quality Jobs tests</author>
+  <packageId>eprime.qualityjobs.perfprobe</packageId>
+  <supportedVersions><li>1.7</li></supportedVersions>
+  <loadAfter><li>eprime.qualityjobs</li><li>Dubwise.DubsPerformanceAnalyzer.steam</li></loadAfter>
+</ModMetaData>

@@ -235,6 +235,7 @@ namespace WorkRoles.Core.Recs
                 facts, pawnIndex, trimmed);
             OrderByScore(
                 facts, pawnIndex, positions, scores, ordered);
+            KeepPathTargetsAboveCoverers(facts, pawnIndex, ordered);
             if (!ReferenceEquals(trimmed, result))
                 ordered = PlaceHunter(facts, pawnIndex, ordered);
             SlideHunterPastConditionalRoles(facts, pawnIndex, ordered, formulas);
@@ -328,6 +329,38 @@ namespace WorkRoles.Core.Recs
                 }
             }
             while (changed);
+        }
+
+        /// A path target that a broader role on its own path fully covers
+        /// (Fabricator under Smith) is kept unfolded so its work can run
+        /// first. That only holds while it sits above the coverer; below it
+        /// the entry never applies. Move such a target to just above its
+        /// earliest coverer, leaving every other relative order intact.
+        private void KeepPathTargetsAboveCoverers(
+            EngineContext facts,
+            int pawnIndex,
+            int[] ordered)
+        {
+            for (int targetAt = 1; targetAt < ordered.Length; targetAt++)
+            {
+                int targetId = ordered[targetAt];
+                if (IsOrderingBarrier(facts, pawnIndex, targetId)) continue;
+                for (int covererAt = 0; covererAt < targetAt; covererAt++)
+                {
+                    int covererId = ordered[covererAt];
+                    RoleView coverer = facts.RoleOf(covererId);
+                    if (coverer == null || coverer.Blocker || coverer.HasRules
+                        || !facts.Redundant(covererId, targetId)
+                        || !RecommendationPlan.HigherInSharedPath(
+                            facts.Colony.Paths, targetId, covererId))
+                        continue;
+                    System.Array.Copy(
+                        ordered, covererAt, ordered, covererAt + 1,
+                        targetAt - covererAt);
+                    ordered[covererAt] = targetId;
+                    break;
+                }
+            }
         }
 
         /// One bubble pass for a single appended role, using the same swap
@@ -1572,7 +1605,7 @@ namespace WorkRoles.Core.Recs
             return false;
         }
 
-        private static bool HigherInSharedPath(
+        internal static bool HigherInSharedPath(
             IReadOnlyList<PathView> paths,
             int roleId,
             int otherRoleId)

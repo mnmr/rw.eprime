@@ -12,3 +12,13 @@ Pulsa una ficha para asignar solo ese rol en la posición propuesta. Una ficha n
 
 <!-- l10n:b-a16f70b7ebec -->
 Es la forma más suave de usar el motor: acepta las ideas que te gusten e ignora las demás, sin [fijar](topic:pinning) nada antes.
+
+<!-- l10n:shared-heading -->
+## Varios colonos a la vez
+
+<!-- l10n:shared-list -->
+Con varios colonos seleccionados, la lista muestra solo los roles que el motor recomienda para todos ellos y que al menos uno aún no tiene. Pulsa una ficha para asignar ese rol a cada colono seleccionado que no lo tenga. Cada colono lo recibe en la posición que el motor elegiría para él.
+
+<!-- l10n:shared-empty -->
+Cuando los colonos seleccionados no tienen ninguna recomendación en común, la lista lo indica. Los colonos de mapas distintos nunca comparten recomendaciones.
+

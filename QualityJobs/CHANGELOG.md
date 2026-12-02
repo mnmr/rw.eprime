@@ -1,5 +1,13 @@
 ﻿# Changelog
 
+## 1.2.12 — 2026-11-29
+
+- Fixed: Performance analyzers no longer blame Quality Jobs for the drawing of every window.
+
+## 1.2.11 — 2026-11-23
+
+- Fixed: Copying a build with quality settings could make the interface vanish when NANAME Floors was also present.
+
 ## 1.2.10 — 2026-11-16
 
 - Fixed: Long option captions on a bill's quality panel wrap instead of being cut off.

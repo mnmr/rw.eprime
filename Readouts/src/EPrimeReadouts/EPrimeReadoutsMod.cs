@@ -25,7 +25,7 @@ namespace EPrimeReadouts
             ContentRootDir = content.RootDir;
             var harmony = new Harmony("mnmr.eprimereadouts");
             MouseFocusTextField.Initialize(harmony);
-            harmony.PatchAll();
+            harmony.PatchAll(typeof(EPrimeReadoutsMod).Assembly);
         }
 
         /// Applies a settings change and writes to disk — deferred while any

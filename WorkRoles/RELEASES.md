@@ -14,3 +14,4 @@ Versions published to the Steam Workshop, recorded by the publish script.
 | 1.8.4 | 2026-11-14 19:27 UTC | 3760146134 |
 | 1.9.0 | 2026-11-16 04:06 UTC | 3760146134 |
 | 1.9.1 | 2026-11-16 11:41 UTC | 3760146134 |
+| 1.9.2 | 2026-11-29 19:52 UTC | 3760146134 |

@@ -1,0 +1,14 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework><LangVersion>latest</LangVersion>
+    <AssemblyName>Readouts.StorageNetworkProbe</AssemblyName>
+    <OutputPath>mod/1.7/Assemblies/</OutputPath><AppendTargetFrameworkToOutputPath>false</AppendTargetFrameworkToOutputPath>
+    <GenerateDependencyFile>false</GenerateDependencyFile><DebugType>none</DebugType>
+  </PropertyGroup>
+  <Import Project="../../../../Shared/Build/RimWorld17.props" />
+  <ItemGroup>
+    <Reference Include="EPrimeReadouts" HintPath="../../../mod/1.7/Assemblies/EPrimeReadouts.dll" Private="false" />
+    <Reference Include="EPrimeReadouts.Core" HintPath="../../../mod/1.7/Assemblies/EPrimeReadouts.Core.dll" Private="false" />
+    <Reference Include="StorageNetwork" HintPath="C:/Program Files (x86)/Steam/steamapps/workshop/content/294100/3846227962/1.7/Assemblies/StorageNetwork.dll" Private="false" />
+  </ItemGroup>
+</Project>

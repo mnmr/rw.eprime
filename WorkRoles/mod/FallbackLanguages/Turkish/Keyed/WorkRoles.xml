@@ -455,9 +455,9 @@ WorkRoles, yönetilen her koloniciye standart oyun yöntemleriyle iş listesi ve
   <WR_RoleCategoryOptional>İsteğe bağlı</WR_RoleCategoryOptional>
   <WR_RoleCategoryTip>Koloni planlanırken bu role sahip olmanın önemi. "Ayarlanmadı" rolü sınıflandırmaz.</WR_RoleCategoryTip>
   <WR_RoleColonyMinLabel>Koloni asgarisi:</WR_RoleColonyMinLabel>
-  <WR_RoleColonyMinTip>Bu rolün işleri için planlanacak asgari çalışan sayısı. Eğitim rolleri bazı yerleri doldurabilir: sıfırdan büyük bir değer, rolün kendisine bir yer ayırır. Motor, bu asgari sayı ile Kapsamdan hesaplanan çalışan sayısından büyük olanı kullanır.</WR_RoleColonyMinTip>
+  <WR_RoleColonyMinTip>Bu rolün kendisini üstlenecek asgari çalışan sayısı. Eğitim rolleri bu yerleri asla doldurmaz. Motor, bu asgari sayı ile Kapsamdan gelen çalışan sayısından hangisi büyükse onu kullanır.</WR_RoleColonyMinTip>
   <WR_RoleCoverageLabel>Kapsam:</WR_RoleCoverageLabel>
-  <WR_RoleCoverageTip>Koloninin bu yüzdesi için tam çalışan sayısına yuvarlayarak plan yapar. Motor, bu sayı ile Koloni asgarisinden büyük olanı kullanır. Eğitim rolleri bazı yerleri doldurabilir.</WR_RoleCoverageTip>
+  <WR_RoleCoverageTip>Koloninin bu yüzdesi için plan yapar ve sonucu tam çalışan sayısına yuvarlar. Motor, bu sayı ile Koloni asgarisinden hangisi büyükse onu kullanır. Eğitim rolleri Koloni asgarisinin üstündeki yerleri doldurabilir.</WR_RoleCoverageTip>
   <WR_RoleDisplayCaption>Rol görünümü</WR_RoleDisplayCaption>
   <WR_RoleJobIncapable>bu işi yapamaz</WR_RoleJobIncapable>
   <WR_RoleJobNoRangedWeapon>menzilli silah yok</WR_RoleJobNoRangedWeapon>
@@ -685,4 +685,5 @@ Kapalı: işaret yok.</WR_OptChipMarkersTip>
   <WR_SelectedActivity>Etkinlik</WR_SelectedActivity>
   <WR_SelectedName>Ad</WR_SelectedName>
   <WR_SelectedTraits>Özellikler</WR_SelectedTraits>
+  <WR_NoSharedRecommendations>Seçili kolonicilerin ortak önerisi yok.</WR_NoSharedRecommendations>
 </LanguageData>

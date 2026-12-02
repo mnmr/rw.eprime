@@ -121,9 +121,9 @@
   <WR_RecSkillsSection>Compétences</WR_RecSkillsSection>
   <WR_RecScalingSection>Échelle des affectations</WR_RecScalingSection>
   <WR_RoleColonyMinLabel>Minimum de la colonie :</WR_RoleColonyMinLabel>
-  <WR_RoleColonyMinTip>Nombre minimal de travailleurs à prévoir pour les tâches de ce rôle. Les rôles de formation peuvent occuper certaines places : une valeur supérieure à zéro réserve une place au rôle lui-même. Le moteur retient le plus grand effectif entre ce minimum et le nombre de travailleurs calculé à partir de la couverture.</WR_RoleColonyMinTip>
+  <WR_RoleColonyMinTip>Nombre minimal de travailleurs qui occupent ce rôle eux-mêmes. Les rôles de formation ne remplissent jamais ces places. Le moteur retient le plus grand effectif entre ce minimum et le nombre de travailleurs calculé à partir de la couverture.</WR_RoleColonyMinTip>
   <WR_RoleCoverageLabel>Couverture :</WR_RoleCoverageLabel>
-  <WR_RoleCoverageTip>Pourcentage de la colonie à prévoir, arrondi à un nombre entier de travailleurs. Le moteur retient le plus grand effectif entre ce nombre et le minimum de la colonie. Les rôles de formation peuvent occuper certaines places.</WR_RoleCoverageTip>
+  <WR_RoleCoverageTip>Pourcentage de la colonie à prévoir, arrondi à un nombre entier de travailleurs. Le moteur retient le plus grand effectif entre ce nombre et le minimum de la colonie. Les rôles de formation peuvent occuper les places au-delà du minimum de la colonie.</WR_RoleCoverageTip>
   <WR_RoleCategoryLabel>Importance pour la colonie :</WR_RoleCategoryLabel>
   <WR_RoleCategoryTip>Importance de ce rôle dans l'organisation de la colonie. « Non défini » laisse le rôle sans catégorie.</WR_RoleCategoryTip>
   <WR_RoleCategoryNone>Non défini</WR_RoleCategoryNone>
@@ -685,4 +685,5 @@ Désactivés : aucun marqueur.</WR_OptChipMarkersTip>
   <WR_SelectedActivity>Activité</WR_SelectedActivity>
   <WR_SelectedName>Nom</WR_SelectedName>
   <WR_SelectedTraits>Traits</WR_SelectedTraits>
+  <WR_NoSharedRecommendations>Les colons sélectionnés n'ont aucune recommandation en commun.</WR_NoSharedRecommendations>
 </LanguageData>

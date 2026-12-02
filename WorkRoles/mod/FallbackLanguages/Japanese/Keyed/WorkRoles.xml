@@ -455,9 +455,9 @@ WorkRolesはゲーム標準の仕組みで管理中の入植者に作業一覧�
   <WR_RoleCategoryOptional>任意</WR_RoleCategoryOptional>
   <WR_RoleCategoryTip>コロニーの割り当てでこのロールをどれだけ重視するかです。「未設定」は未分類にします。</WR_RoleCategoryTip>
   <WR_RoleColonyMinLabel>最低人数:</WR_RoleColonyMinLabel>
-  <WR_RoleColonyMinTip>このロールの作業に必要とする最低人数です。一部の枠は育成ロールで埋められますが、1以上にするとこのロール自体の枠を1人分確保します。この最低人数と担当率から求めた人数のうち、大きい方を使います。</WR_RoleColonyMinTip>
+  <WR_RoleColonyMinTip>このロール自体を担当する最低人数です。育成ロールがこの枠を埋めることはありません。この最低人数と、担当率から求めた作業者数のうち、大きい方を使います。</WR_RoleColonyMinTip>
   <WR_RoleCoverageLabel>担当率:</WR_RoleCoverageLabel>
-  <WR_RoleCoverageTip>コロニー全体に対する担当者の割合を設定し、人数は整数に丸めます。この人数と最低人数のうち、大きい方を使います。一部の枠は育成ロールで埋められます。</WR_RoleCoverageTip>
+  <WR_RoleCoverageTip>コロニー全体に対するこの割合を見込み、人数は整数に丸めます。この人数と最低人数のうち、大きい方を使います。最低人数を超える分の枠は、育成ロールで埋められることがあります。</WR_RoleCoverageTip>
   <WR_RoleDisplayCaption>ロール表示</WR_RoleDisplayCaption>
   <WR_RoleJobIncapable>この仕事は不可能</WR_RoleJobIncapable>
   <WR_RoleJobNoRangedWeapon>遠距離武器なし</WR_RoleJobNoRangedWeapon>
@@ -685,4 +685,5 @@ WorkRolesはゲーム標準の仕組みで管理中の入植者に作業一覧�
   <WR_SelectedActivity>行動</WR_SelectedActivity>
   <WR_SelectedName>名前</WR_SelectedName>
   <WR_SelectedTraits>特性</WR_SelectedTraits>
+  <WR_NoSharedRecommendations>選択した入植者に共通のおすすめはありません。</WR_NoSharedRecommendations>
 </LanguageData>

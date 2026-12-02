@@ -4,10 +4,10 @@ function Test-Game17Payload {
     foreach ($file in @('RimWorld.exe', 'UnityStubs.dll', 'Waylith.dll', 'Assembly-CSharp.dll')) {
         if (-not (Test-Path -LiteralPath (Join-Path $Root $file) -PathType Leaf)) { return $false }
     }
-    foreach ($folder in @('Data', 'Rendering')) {
-        if (-not (Test-Path -LiteralPath (Join-Path $Root $folder) -PathType Container)) { return $false }
-    }
-    return $true
+    if (-not (Test-Path -LiteralPath (Join-Path $Root 'Data') -PathType Container)) { return $false }
+    # Renderer assets: a Rendering folder up to 1.7.5021, Assets.zip from 1.7.5026.
+    return (Test-Path -LiteralPath (Join-Path $Root 'Rendering') -PathType Container) -or
+        (Test-Path -LiteralPath (Join-Path $Root 'Assets.zip') -PathType Leaf)
 }
 
 function Get-SteamGame17Build {

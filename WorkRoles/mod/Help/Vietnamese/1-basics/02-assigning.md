@@ -33,6 +33,9 @@ Chọn cư dân trước. Nhấp tên chọn một; Shift-nhấp tên khác ch�
 <!-- l10n:b-9d1cb80ee3d7 -->
 ![Ba cư dân đã chọn](selected-rows.png)
 
+<!-- l10n:selection-follows-game -->
+Vùng chọn được dùng chung với game. Cư dân đang chọn trên bản đồ, hoặc trong bảng của mod khác, sẽ được chọn sẵn ở đây khi mở thẻ. Cư dân bạn chọn ở đây cũng được chọn trên bản đồ, miễn là họ đang ở trên bản đồ bạn đang xem.
+
 <!-- l10n:b-04bce3f932d8 -->
 Nhấp thẻ khi giữ phím bổ trợ để giao cho tất cả. Phím quyết định vị trí:
 
@@ -42,4 +45,4 @@ Nhấp thẻ khi giữ phím bổ trợ để giao cho tất cả. Phím quyết
 - Alt-nhấp đặt nơi [bộ đề xuất](topic:recommendations) xếp cho từng người.
 
 <!-- l10n:b-ca2be739e738 -->
-Bỏ qua người đã có vai trò. Khi chọn nhiều người, [bảng cư dân](topic:selected-panel) bị ẩn; chọn một người để hiện lại.
+Bỏ qua người đã có vai trò. Khi chọn nhiều người, [bảng cư dân](topic:selected-panel) bị ẩn. Nếu bật đề xuất, các vai trò được đề xuất cho tất cả những người đó sẽ hiện thay vào chỗ này (xem [Áp dụng từng vai trò](topic:cherry-picking)). Chọn một người để hiện lại bảng.

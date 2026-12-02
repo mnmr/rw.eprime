@@ -121,9 +121,9 @@
   <WR_RecSkillsSection>技能</WR_RecSkillsSection>
   <WR_RecScalingSection>分配规模</WR_RecScalingSection>
   <WR_RoleColonyMinLabel>殖民地最低人数：</WR_RoleColonyMinLabel>
-  <WR_RoleColonyMinTip>为此职责的工作规划的最低人数。训练职责可填补部分名额：设为大于零时，会为此职责本身保留一个名额。引擎取此最低人数与覆盖率计算人数中较大的值。</WR_RoleColonyMinTip>
+  <WR_RoleColonyMinTip>亲自担任此职责的最低工作人数。训练职责不会填补这些名额。引擎取此最低人数与覆盖率计算出的工作人数中较大的值。</WR_RoleColonyMinTip>
   <WR_RoleCoverageLabel>覆盖率：</WR_RoleCoverageLabel>
-  <WR_RoleCoverageTip>按此殖民地人口比例规划工作人数，并四舍五入为整数人数。引擎取此人数与殖民地最低人数中较大的值。训练职责可填补部分名额。</WR_RoleCoverageTip>
+  <WR_RoleCoverageTip>按殖民地人口的此百分比规划工作人数，并四舍五入为整数人数。引擎取此人数与殖民地最低人数中较大的值。训练职责可填补超出殖民地最低人数的名额。</WR_RoleCoverageTip>
   <WR_RoleCategoryLabel>殖民地重要性：</WR_RoleCategoryLabel>
   <WR_RoleCategoryTip>规划殖民地时此职责的重要程度。“未设置”表示不分类。</WR_RoleCategoryTip>
   <WR_RoleCategoryNone>未设置</WR_RoleCategoryNone>
@@ -685,4 +685,5 @@ WorkRoles 通过游戏标准方法为受管理殖民者提供工作列表。另�
   <WR_SelectedActivity>活动</WR_SelectedActivity>
   <WR_SelectedName>姓名</WR_SelectedName>
   <WR_SelectedTraits>特性</WR_SelectedTraits>
+  <WR_NoSharedRecommendations>所选殖民者没有共同的推荐。</WR_NoSharedRecommendations>
 </LanguageData>

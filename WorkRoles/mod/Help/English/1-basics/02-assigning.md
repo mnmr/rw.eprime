@@ -42,6 +42,12 @@ or remove single colonists. Ctrl+A selects everyone listed in the table:
 <!-- l10n:b-9d1cb80ee3d7 -->
 ![Three selected colonists](selected-rows.png)
 
+<!-- l10n:selection-follows-game -->
+The selection is shared with the game. Colonists selected on the map, or
+in another mod's table, are selected here when the tab opens. Colonists
+you select here become selected on the map, as long as they are on the
+map you are viewing.
+
 <!-- l10n:b-04bce3f932d8 -->
 Clicking a palette chip with a modifier key held assigns the role to all
 of them. The modifier decides where the role lands in each row:
@@ -54,5 +60,7 @@ would rank it for that colonist.
 
 <!-- l10n:b-ca2be739e738 -->
 Colonists who already hold the role are skipped. While several colonists
-are selected the [colonist panel](topic:selected-panel) is hidden; click
-a single colonist to bring it back.
+are selected the [colonist panel](topic:selected-panel) is hidden. With
+recommendations on, the roles recommended for all of them take its place
+(see [Applying single roles](topic:cherry-picking)). Click a single
+colonist to bring the panel back.

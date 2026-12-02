@@ -1,5 +1,13 @@
 ﻿# Changelog
 
+## 1.5.12 — 2026-12-02
+
+- Fixed: Clicks on inspect tabs and other panels shown over the readout no longer go to the readout.
+
+## 1.5.11 — 2026-11-29
+
+- Added: Items held in Storage Network storage units are now counted.
+
 ## 1.5.10 — 2026-11-16
 
 - Fixed: The threshold Clear button is no longer cut off when the editor window is at its narrowest.

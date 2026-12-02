@@ -1,0 +1,1 @@
+<ModMetaData><name>Readouts Storage Network verification</name><author>Local test</author><packageId>eprime.readouts.storagenetworkprobe</packageId><supportedVersions><li>1.7</li></supportedVersions><loadAfter><li>mnmr.eprimereadouts</li><li>arimelon.storagenetwork</li><li>azraelgodking.strata</li></loadAfter></ModMetaData>

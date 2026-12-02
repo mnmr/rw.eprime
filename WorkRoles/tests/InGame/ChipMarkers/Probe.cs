@@ -24,6 +24,10 @@ namespace WorkRolesChipMarkersVerification
         private static int stage, settle, assignments;
         private static int Assignments() =>
             RoleStore.Current.pawnSets.Values.Sum(set => set.assignments.Count);
+        private static System.Collections.Generic.Dictionary<(Pawn, int), AssignmentState> before;
+        private static System.Collections.Generic.Dictionary<(Pawn, int), AssignmentState> States() =>
+            RoleStore.Current.pawnSets.SelectMany(set => set.Value.assignments.Select(a => (set.Key, a)))
+                .ToDictionary(x => (x.Key, x.a.roleId), x => x.a.state);
         private static string Root => GenFilePaths.SaveDataFolderPath;
         private static string StageFile => Path.Combine(Root, "markers-stage.txt");
 
@@ -109,8 +113,37 @@ namespace WorkRolesChipMarkersVerification
                             WorkRolesMod.Settings.chipGrid = true;
                             stage = 20; settle = 0; Mark("grid");
                         }
+                        else if (Told("go-suppressed"))
+                        {
+                            // Every role gets a location rule no colonist at
+                            // home satisfies, so every chip is rule-suppressed.
+                            RoleStore store = RoleStore.Current;
+                            foreach (Role role in store.roles)
+                                if (!role.locationTokens.Contains(LocationRules.Caravans))
+                                    RoleCommands.ToggleRoleLocation(role.id, LocationRules.Caravans);
+                            before = States();
+                            stage = 21; settle = 0; Mark("suppressed");
+                        }
                         else if (Told("go-icons")) Show(ChipMarkers.Icons, "icons");
                         return;
+                    case 21:
+                    {
+                        // The script left-clicked one suppressed chip.
+                        if (!Told("go-done")) return;
+                        RoleStore store = RoleStore.Current;
+                        var changed = States().Where(now => before[now.Key] != now.Value).ToList();
+                        if (changed.Count != 1)
+                            throw new InvalidOperationException("a click on a suppressed chip changed "
+                                + changed.Count + " assignment states, expected 1");
+                        Pawn pawn = changed[0].Key.Item1;
+                        Role clicked = store.RoleById(changed[0].Key.Item2);
+                        if (RoleRules.Pass(clicked, pawn))
+                            throw new InvalidOperationException(clicked.label + " is not suppressed for " + pawn.LabelShort);
+                        Log("PASS a click on rule-suppressed " + clicked.label + " (" + pawn.LabelShort + ") cycles "
+                            + before[changed[0].Key] + " -> " + changed[0].Value);
+                        stage = 99; Mark("SUCCESS");
+                        return;
+                    }
                     case 20:
                         if (!Told("go-done")) return;
                         WorkRolesMod.Settings.chipGrid = false;

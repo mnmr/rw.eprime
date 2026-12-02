@@ -1,3 +1,4 @@
+using System.Collections;
 using System.Collections.Generic;
 using EPrimeReadouts.Core;
 using RimShared.Common;
@@ -156,23 +157,26 @@ namespace EPrimeReadouts
                     if (source is ISlotGroupParent) continue;
                     if (source is Thing container && container.Spawned
                         && container.Position.Fogged(map)) continue;
-                    ThingOwner held = source.GetDirectlyHeldThings();
-                    if (held == null) continue;
-                    for (int j = 0; j < held.Count; j++)
-                    {
-                        Thing thing = held[j];
-                        var inner = thing.GetInnerIfMinified();
-                        if (!inner.def.CountAsResource
-                            && !GameResourceCatalog.IsExtraCountedDef(inner.def)) continue;
-                        if (inner.IsNotFresh()) continue;
-                        tallies.TryGetValue(inner.def, out DefTally tally);
-                        tally.ExtraStored += inner.stackCount;
-                        if (options.InspectForbidden && thing.IsForbidden(Faction.OfPlayer))
-                            tally.StoredForbidden += inner.stackCount;
-                        else tally.StoredUnforbidden += inner.stackCount;
-                        tallies[inner.def] = tally;
-                    }
+                    TallyHeld(source.GetDirectlyHeldThings(), options,
+                        gameCountsThem: false);
                 }
+
+                // Storage Network units also hold their contents unspawned,
+                // but are not haul sources. That mod adds the defs the game
+                // counts to the counter this pass already read, so only the
+                // extra counted defs feed the group-count basis here. Under
+                // Strata's combined mode its addition lands in Strata's
+                // merged copy instead of the raw per-floor counter read
+                // above, so every eligible def feeds the basis.
+                IList? units = StorageNetworkUnits.Of(map);
+                if (units != null)
+                    for (int i = 0; i < units.Count; i++)
+                    {
+                        if (!(units[i] is Thing unit) || !unit.Spawned
+                            || unit.Position.Fogged(map)) continue;
+                        TallyHeld(((IThingHolder)unit).GetDirectlyHeldThings(), options,
+                            gameCountsThem: !rawStrataCounts);
+                    }
 
                 // Flush the def-keyed tallies into the string-keyed accumulator.
                 // Emission order does not matter: search tallies are additive and
@@ -208,6 +212,30 @@ namespace EPrimeReadouts
             if (options.PlannedWork.Any)
                 PlannedWorkCounts.Accumulate(map, accumulator,
                     options.PlannedWork, qualityJobs);
+        }
+
+        /// Tallies unspawned container contents as stored stock.
+        /// <param name="gameCountsThem">The game's counter already includes
+        /// the defs it counts, so only extra counted defs feed the group-count
+        /// basis; otherwise every eligible def does.</param>
+        private static void TallyHeld(ThingOwner? held, CountSnapshotOptions options,
+            bool gameCountsThem)
+        {
+            if (held == null) return;
+            for (int j = 0; j < held.Count; j++)
+            {
+                Thing thing = held[j];
+                var inner = thing.GetInnerIfMinified();
+                bool extra = GameResourceCatalog.IsExtraCountedDef(inner.def);
+                if (!extra && !inner.def.CountAsResource) continue;
+                if (inner.IsNotFresh()) continue;
+                tallies.TryGetValue(inner.def, out DefTally tally);
+                if (extra || !gameCountsThem) tally.ExtraStored += inner.stackCount;
+                if (options.InspectForbidden && thing.IsForbidden(Faction.OfPlayer))
+                    tally.StoredForbidden += inner.stackCount;
+                else tally.StoredUnforbidden += inner.stackCount;
+                tallies[inner.def] = tally;
+            }
         }
 
         /// Current count for a single def from the shared render snapshot.

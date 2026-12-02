@@ -122,7 +122,7 @@ public class RecommendationPlanScenarioTests
     {
         RoleView target = CraftingRole(100, "TargetWork");
         RecsTestBed.AddGate(target, "Intellectual");
-        RecsTestBed.Require(target, 3);
+        RecsTestBed.Require(target, 1, 100);
 
         RoleView craftTrainee = CraftingRole(101, "CraftTraineeWork");
         RoleView researchTrainee = SkilledRole(102, "ResearchTraineeWork", "Intellectual");
@@ -165,8 +165,8 @@ public class RecommendationPlanScenarioTests
         await Assert.That(plan.TryGetExplanation(2, craftTrainee.Id, out RoleRecommendationExplanation explanation)).IsTrue();
         await Assert.That(explanation.RelatedRoleId).IsEqualTo(100);
         await Assert.That(explanation.RequiredTotal).IsEqualTo(3);
-        // Derived demand: with colonyMin 3 one slot is guaranteed direct and
-        // the remaining total − min(1, colonyMin) = 2 are waivable to trainees.
+        // Derived demand: full coverage of three colonists is a total of 3;
+        // colonyMin 1 is direct and the 2 above it are waivable to trainees.
         await Assert.That(explanation.TrainingWaivers).IsEqualTo(2);
         await Assert.That(explanation.SelectionStage).IsEqualTo(RecommendationSelectionStage.TrainingWaiver);
         await Assert.That(explanation.CandidateRank).IsEqualTo(3);
@@ -639,7 +639,7 @@ public class RecommendationPlanScenarioTests
         // Paint); Painter is the paint subset and Never (no own demand),
         // mirroring the shipped WS_PathArtist Painter -> Artist path.
         var recs = new RecsProjection().WorkType("Art", "Artistic", 100, "Sculpt", "Paint");
-        RecommendationRoleSource artist = recs.RoleByWorkType(1, 2, 0, "Art");
+        RecommendationRoleSource artist = recs.RoleByWorkType(1, 1, 100, "Art");
         RecommendationRoleSource painter = recs.RoleByGiver(2, 0, 0, "Paint");
         PathView path = RecsTestBed.Path(10, (painter.Id, 0, 8), (artist.Id, 8, 21));
         recs.Path(path);
@@ -724,7 +724,7 @@ public class RecommendationPlanScenarioTests
     public async Task UnfilledTrainingWaiverPublishesRankedDirectFallback()
     {
         RoleView target = CraftingRole(110, "TargetWork");
-        RecsTestBed.Require(target, 2);
+        RecsTestBed.Require(target, 1, 50);
         RoleView trainee = CraftingRole(111, "TraineeWork");
         PathView path = RecsTestBed.Path(210, (trainee.Id, 0, 5), (target.Id, 10, 21));
 

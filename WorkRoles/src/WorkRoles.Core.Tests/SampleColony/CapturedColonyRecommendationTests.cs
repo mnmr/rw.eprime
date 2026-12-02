@@ -49,22 +49,44 @@ public class CapturedColonyRecommendationTests
         await Assert.That(fix.Count).IsEqualTo(expected.Length);
         for (int pawn = 0; pawn < expected.Length; pawn++)
         {
-            string context = $"Fisso-NAM {version}: {expected[pawn].Attribute("name")!.Value}";
-            string expectedRoles = expected[pawn].Attribute("name")!.Value == "Pheanox"
-                ? "43,1,39,36,55,21,12,20,22,24,48,17,18,13,25,28"
-                : (string)expected[pawn].Attribute("roles")!;
+            string name = expected[pawn].Attribute("name")!.Value;
+            string context = $"Fisso-NAM {version}: {name}";
+            Corrections.TryGetValue(name, out var correction);
+            string expectedRoles = correction.Roles ?? (string)expected[pawn].Attribute("roles")!;
             await Assert.That(string.Join(",", Enumerable.Range(0, plan.RoleCountAt(pawn))
                 .Select(i => plan.RoleAt(pawn, i)))).IsEqualTo(expectedRoles).Because(context);
             await Assert.That(string.Join(",", Enumerable.Range(0, plan.PathCountAt(pawn))
                 .Where(i => plan.PathActivatedAt(pawn, i)).Select(i => plan.PathAt(pawn, i))))
-                .IsEqualTo((string)expected[pawn].Attribute("paths")!).Because(context);
+                .IsEqualTo(correction.Paths ?? (string)expected[pawn].Attribute("paths")!).Because(context);
             await Assert.That((string)expectedFix[pawn].Attribute("id")!).IsEqualTo((string)expected[pawn].Attribute("id")!);
-            await Assert.That(string.Join(",", fix[pawn].RoleIds)).IsEqualTo(expected[pawn].Attribute("name")!.Value == "Pheanox"
-                ? "43,1,39,36,55,21,12,20,22,24,48,17,18,13,25,28"
-                : (string)expectedFix[pawn].Attribute("roles")!).Because(context);
-            await Assert.That(fix[pawn].Changed).IsEqualTo((bool)expectedFix[pawn].Attribute("changed")!).Because(context);
+            await Assert.That(string.Join(",", fix[pawn].RoleIds))
+                .IsEqualTo(correction.Roles ?? (string)expectedFix[pawn].Attribute("roles")!).Because(context);
+            await Assert.That(fix[pawn].Changed)
+                .IsEqualTo(correction.Changed ?? (bool)expectedFix[pawn].Attribute("changed")!).Because(context);
         }
     }
+
+    /// Literal corrections to the capture, which stays intact; null keeps the
+    /// captured value. Pheanox is the WR5 Grower correction described above.
+    /// The rest follow from two changes of 2026-11-29. No colonist's set of
+    /// roles changed. (1) Colony minimum became the exact direct minimum: a
+    /// colonist counted inside it holds the target directly, so its training
+    /// path is no longer active and its minimum bonus can reorder that role
+    /// (Twiggy's Miner, Macey's Crafter and Tailor). (2) A path target stays
+    /// above the broader role that covers it: Fabricator above Smith (Jet),
+    /// Drug Maker above Crafter (Hasonove, Cockroach, Macey).
+    private static readonly Dictionary<string, (string? Roles, string? Paths, bool? Changed)> Corrections = new()
+    {
+        ["Pheanox"] = ("43,1,39,36,55,21,12,20,22,24,48,17,18,13,25,28", null, null),
+        ["Flow"] = (null, "21", null),
+        ["Twiggy"] = ("43,1,39,38,19,8,14,13,12,25", null, true),
+        ["Macey"] = ("43,1,36,24,55,21,20,12,22,10,11,25,28", null, null),
+        ["Hasonove"] = ("43,1,9,21,20,22,36,24,55,14,25,12,28", null, null),
+        ["Cockroach"] = ("43,1,22,9,21,20,36,24,55,25,12,28", "20,21", null),
+        ["Jet"] = ("43,1,53,21,20,14,36,22,24,55,25,12,28", "22,21,36", null),
+        ["Severin"] = (null, "8,16", null),
+        ["Pun"] = (null, "6", null),
+    };
 
     // The shipped default exclusions only hide work Core and Basics already
     // give every colonist. Lifting them, one at a time or all together, must

@@ -33,6 +33,9 @@ Sélectionnez d'abord les colons. Cliquez sur un nom pour en sélectionner un, f
 <!-- l10n:b-9d1cb80ee3d7 -->
 ![Trois colons sélectionnés](selected-rows.png)
 
+<!-- l10n:selection-follows-game -->
+La sélection est partagée avec le jeu. Les colons sélectionnés sur la carte, ou dans le tableau d'un autre mod, sont sélectionnés ici à l'ouverture de l'onglet. Les colons que vous sélectionnez ici le deviennent sur la carte, tant qu'ils se trouvent sur la carte que vous consultez.
+
 <!-- l10n:b-04bce3f932d8 -->
 Cliquer sur une pastille de la palette en maintenant une touche modificatrice affecte le rôle à tous. Cette touche détermine sa place dans chaque ligne :
 
@@ -42,4 +45,4 @@ Cliquer sur une pastille de la palette en maintenant une touche modificatrice af
 - Alt+clic le place où le [moteur de recommandations](topic:recommendations) le classerait pour ce colon.
 
 <!-- l10n:b-ca2be739e738 -->
-Les colons possédant déjà le rôle sont ignorés. Tant que plusieurs colons sont sélectionnés, le [panneau du colon](topic:selected-panel) est masqué ; cliquez sur un seul colon pour le retrouver.
+Les colons possédant déjà le rôle sont ignorés. Tant que plusieurs colons sont sélectionnés, le [panneau du colon](topic:selected-panel) est masqué. Si les recommandations sont activées, les rôles recommandés pour tous ces colons le remplacent (voir [Appliquer des rôles individuellement](topic:cherry-picking)). Cliquez sur un seul colon pour retrouver le panneau.

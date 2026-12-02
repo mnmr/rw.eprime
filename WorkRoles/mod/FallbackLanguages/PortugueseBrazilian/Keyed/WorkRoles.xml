@@ -121,9 +121,9 @@
   <WR_RecSkillsSection>Habilidades</WR_RecSkillsSection>
   <WR_RecScalingSection>Escala de atribuição</WR_RecScalingSection>
   <WR_RoleColonyMinLabel>Mínimo da colônia:</WR_RoleColonyMinLabel>
-  <WR_RoleColonyMinTip>Quantidade mínima de trabalhadores a prever para o trabalho desta função. Funções de formação podem preencher algumas vagas: um valor acima de zero reserva uma vaga para a própria função. O sistema usa o maior valor: este mínimo ou a quantidade de trabalhadores definida por Cobertura.</WR_RoleColonyMinTip>
+  <WR_RoleColonyMinTip>Mínimo de trabalhadores que exercem esta própria função. Funções de formação nunca preenchem essas vagas. O sistema usa o maior valor: este mínimo ou a quantidade de trabalhadores definida por Cobertura.</WR_RoleColonyMinTip>
   <WR_RoleCoverageLabel>Cobertura:</WR_RoleCoverageLabel>
-  <WR_RoleCoverageTip>Planeja atender a esta porcentagem da colônia, arredondada para um número inteiro de trabalhadores. O sistema usa o maior valor: esta quantidade ou o Mínimo da colônia. Funções de formação podem preencher algumas vagas.</WR_RoleCoverageTip>
+  <WR_RoleCoverageTip>Planeja atender a esta porcentagem da colônia, arredondada para um número inteiro de trabalhadores. O sistema usa o maior valor: esta quantidade ou o Mínimo da colônia. Funções de formação podem preencher as vagas acima do Mínimo da colônia.</WR_RoleCoverageTip>
   <WR_RoleCategoryLabel>Importância para a colônia:</WR_RoleCategoryLabel>
   <WR_RoleCategoryTip>Importância desta função no planejamento da colônia. “Não definido” deixa a função sem classificação.</WR_RoleCategoryTip>
   <WR_RoleCategoryNone>Não definido</WR_RoleCategoryNone>
@@ -685,4 +685,5 @@ Desligado: sem marcadores.</WR_OptChipMarkersTip>
   <WR_SelectedActivity>Atividade</WR_SelectedActivity>
   <WR_SelectedName>Nome</WR_SelectedName>
   <WR_SelectedTraits>Traços</WR_SelectedTraits>
+  <WR_NoSharedRecommendations>Os colonos selecionados não têm recomendações em comum.</WR_NoSharedRecommendations>
 </LanguageData>

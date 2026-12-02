@@ -455,9 +455,9 @@ WorkRoles надає керованим колоністам списки зав
   <WR_RoleCategoryOptional>Необов'язкова</WR_RoleCategoryOptional>
   <WR_RoleCategoryTip>Важливість ролі під час планування колонії. «Не задано» залишає її без класифікації.</WR_RoleCategoryTip>
   <WR_RoleColonyMinLabel>Мінімум у колонії:</WR_RoleColonyMinLabel>
-  <WR_RoleColonyMinTip>Мінімальна кількість працівників, запланована для роботи цієї ролі. Навчальні ролі можуть займати частину місць; значення понад нуль резервує одне місце для самої ролі. Система використовує більше з двох значень: цей мінімум або кількість працівників за охопленням.</WR_RoleColonyMinTip>
+  <WR_RoleColonyMinTip>Мінімальна кількість працівників, які самі виконують цю роль. Навчальні ролі ніколи не займають ці місця. Система використовує більше з двох значень: цей мінімум або кількість працівників за охопленням.</WR_RoleColonyMinTip>
   <WR_RoleCoverageLabel>Охоплення:</WR_RoleCoverageLabel>
-  <WR_RoleCoverageTip>Запланований відсоток колонії з округленням до цілого працівника. Система використовує більше з двох значень: цю кількість або мінімум колонії. Навчальні ролі можуть займати частину місць.</WR_RoleCoverageTip>
+  <WR_RoleCoverageTip>Запланований відсоток колонії з округленням до цілого працівника. Система використовує більше з двох значень: це число або мінімум колонії. Навчальні ролі можуть займати місця понад мінімум колонії.</WR_RoleCoverageTip>
   <WR_RoleDisplayCaption>Вигляд ролей</WR_RoleDisplayCaption>
   <WR_RoleJobIncapable>не здатен до цієї роботи</WR_RoleJobIncapable>
   <WR_RoleJobNoRangedWeapon>немає далекобійної зброї</WR_RoleJobNoRangedWeapon>
@@ -685,4 +685,5 @@ WorkRoles керує пріоритетами колоністів із роля
   <WR_SelectedActivity>Діяльність</WR_SelectedActivity>
   <WR_SelectedName>Ім'я</WR_SelectedName>
   <WR_SelectedTraits>Риси</WR_SelectedTraits>
+  <WR_NoSharedRecommendations>У вибраних колоністів немає спільних рекомендацій.</WR_NoSharedRecommendations>
 </LanguageData>

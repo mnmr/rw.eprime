@@ -33,6 +33,9 @@ Selecione-os primeiro: clique em um nome, Shift+clique em outro para incluir o i
 <!-- l10n:b-9d1cb80ee3d7 -->
 ![Três colonos selecionados](selected-rows.png)
 
+<!-- l10n:selection-follows-game -->
+A seleção é compartilhada com o jogo. Os colonos selecionados no mapa, ou na tabela de outro mod, já aparecem selecionados aqui quando a aba é aberta. Os colonos que você seleciona aqui passam a ficar selecionados no mapa, desde que estejam no mapa que você está vendo.
+
 <!-- l10n:b-04bce3f932d8 -->
 Clicar na paleta com uma tecla modificadora atribui a todos. A tecla define a posição:
 
@@ -42,4 +45,4 @@ Clicar na paleta com uma tecla modificadora atribui a todos. A tecla define a po
 - Alt+clique coloca onde o [mecanismo de recomendações](topic:recommendations) classificaria para cada colono.
 
 <!-- l10n:b-ca2be739e738 -->
-Quem já tem a função é ignorado. Com vários selecionados, o [painel do colono](topic:selected-panel) fica oculto; selecione apenas um para restaurá-lo.
+Quem já tem a função é ignorado. Com vários colonos selecionados, o [painel do colono](topic:selected-panel) fica oculto. Com as recomendações ativadas, as funções recomendadas para todos eles aparecem no lugar (veja [Aplicar funções individuais](topic:cherry-picking)). Clique em um único colono para restaurar o painel.

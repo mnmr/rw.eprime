@@ -1,5 +1,13 @@
 ﻿# Changelog
 
+## 1.9.2 — 2026-11-29
+
+- Added: Colonists selected in the game are selected in the Colonists tab, and the other way round.
+- Added: With several colonists selected, one click assigns a role recommended for all of them.
+- Changed: Colony minimum now counts only colonists given the role itself, not training roles.
+- Fixed: Specialist roles such as Fabricator no longer land below a broader role that overrides them.
+- Fixed: Conditional roles can be turned on or off per colonist while their rules keep them off.
+
 ## 1.9.1 — 2026-11-16
 
 - Changed: Progression: Education proficiencies no longer fill the selected colonist's Traits box.

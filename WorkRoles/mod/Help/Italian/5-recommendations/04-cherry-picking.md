@@ -12,3 +12,13 @@ Fai clic su una tessera per assegnare solo quel ruolo, esattamente dove lo collo
 
 <!-- l10n:b-a16f70b7ebec -->
 Scegliere singolarmente è il modo più delicato di usare i consigli: prendi le idee che ti piacciono e ignora il resto, senza bisogno di [fissare](topic:pinning) prima nulla.
+
+<!-- l10n:shared-heading -->
+## Più coloni contemporaneamente
+
+<!-- l10n:shared-list -->
+Con più coloni selezionati, l'elenco mostra solo i ruoli consigliati dal sistema per ciascuno di loro e che almeno uno non possiede ancora. Fai clic su una tessera per assegnare quel ruolo a ogni colono selezionato che non lo ha. Ogni colono lo riceve nella posizione che il sistema sceglierebbe per lui.
+
+<!-- l10n:shared-empty -->
+Quando i coloni selezionati non hanno alcun consiglio in comune, l'elenco lo indica. I coloni su mappe diverse non condividono mai i consigli.
+

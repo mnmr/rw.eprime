@@ -121,9 +121,9 @@
   <WR_RecSkillsSection>Fertigkeiten</WR_RecSkillsSection>
   <WR_RecScalingSection>Skalierung der Zuweisungen</WR_RecScalingSection>
   <WR_RoleColonyMinLabel>Koloniemindestzahl:</WR_RoleColonyMinLabel>
-  <WR_RoleColonyMinTip>Mindestzahl an Arbeitskräften, die für die Arbeit dieser Rolle eingeplant werden. Trainingsrollen können einige Plätze besetzen. Ein Wert über null reserviert einen Platz für die Rolle selbst. Verwendet wird der höhere Wert: dieses Minimum oder die aus der Abdeckung berechnete Anzahl an Arbeitskräften.</WR_RoleColonyMinTip>
+  <WR_RoleColonyMinTip>Mindestzahl an Arbeitskräften, die diese Rolle selbst innehaben. Trainingsrollen besetzen diese Plätze nie. Verwendet wird der höhere Wert: dieses Minimum oder die aus der Abdeckung berechnete Anzahl an Arbeitskräften.</WR_RoleColonyMinTip>
   <WR_RoleCoverageLabel>Abdeckung:</WR_RoleCoverageLabel>
-  <WR_RoleCoverageTip>Diesen Prozentsatz der Kolonie als Arbeitskräfte einplanen, auf eine ganze Person gerundet. Verwendet wird der höhere Wert: diese Anzahl oder das Kolonieminimum. Trainingsrollen können einige Plätze besetzen.</WR_RoleCoverageTip>
+  <WR_RoleCoverageTip>Diesen Prozentsatz der Kolonie einplanen, auf eine ganze Arbeitskraft gerundet. Verwendet wird der höhere Wert: diese Anzahl oder das Kolonieminimum. Trainingsrollen können die Plätze oberhalb des Kolonieminimums besetzen.</WR_RoleCoverageTip>
   <WR_RoleCategoryLabel>Bedeutung für die Kolonie:</WR_RoleCategoryLabel>
   <WR_RoleCategoryTip>Wie wichtig die Besetzung dieser Rolle für die Kolonieplanung ist. „Nicht festgelegt“ lässt sie uneingeordnet.</WR_RoleCategoryTip>
   <WR_RoleCategoryNone>Nicht festgelegt</WR_RoleCategoryNone>
@@ -685,4 +685,5 @@ Aus: keine Markierungen.</WR_OptChipMarkersTip>
   <WR_SelectedActivity>Tätigkeit</WR_SelectedActivity>
   <WR_SelectedName>Name</WR_SelectedName>
   <WR_SelectedTraits>Merkmale</WR_SelectedTraits>
+  <WR_NoSharedRecommendations>Die gewählten Kolonisten haben keine gemeinsamen Empfehlungen.</WR_NoSharedRecommendations>
 </LanguageData>

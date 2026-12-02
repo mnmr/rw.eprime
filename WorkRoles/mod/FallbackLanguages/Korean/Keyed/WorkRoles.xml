@@ -455,9 +455,9 @@ WorkRoles는 기본 게임 방식으로 관리 대상의 작업 목록을 제공
   <WR_RoleCategoryOptional>선택</WR_RoleCategoryOptional>
   <WR_RoleCategoryTip>정착지 인력 배정에서 이 역할의 중요도입니다. 미설정은 분류하지 않습니다.</WR_RoleCategoryTip>
   <WR_RoleColonyMinLabel>정착지 최소 인원:</WR_RoleColonyMinLabel>
-  <WR_RoleColonyMinTip>이 역할의 작업에 배정할 최소 작업자 수입니다. 일부 자리는 훈련 역할로 채울 수 있으며, 0보다 크게 설정하면 이 역할 자체에 한 자리를 확보합니다. 이 최소 인원과 배정 비율로 계산한 인원 중 더 큰 값을 사용합니다.</WR_RoleColonyMinTip>
+  <WR_RoleColonyMinTip>이 역할 자체를 맡는 최소 작업자 수입니다. 훈련 역할은 이 자리를 채우지 않습니다. 이 최소 인원과 배정 비율로 계산한 인원 중 더 큰 값을 사용합니다.</WR_RoleColonyMinTip>
   <WR_RoleCoverageLabel>배정 비율:</WR_RoleCoverageLabel>
-  <WR_RoleCoverageTip>정착지 인원 중 이 비율만큼 배정하도록 계획하며, 계산한 인원은 정수로 반올림합니다. 이 인원과 정착지 최소 인원 중 더 큰 값을 사용합니다. 일부 자리는 훈련 역할로 채울 수 있습니다.</WR_RoleCoverageTip>
+  <WR_RoleCoverageTip>정착지 인원 중 이 비율만큼 배정하도록 계획하며, 계산한 인원은 정수로 반올림합니다. 이 인원과 정착지 최소 인원 중 더 큰 값을 사용합니다. 정착지 최소 인원을 넘는 자리는 훈련 역할로 채울 수 있습니다.</WR_RoleCoverageTip>
   <WR_RoleDisplayCaption>역할 표시</WR_RoleDisplayCaption>
   <WR_RoleJobIncapable>작업 불가</WR_RoleJobIncapable>
   <WR_RoleJobNoRangedWeapon>원거리 무기 없음</WR_RoleJobNoRangedWeapon>
@@ -685,4 +685,5 @@ WorkRoles는 기본 게임 방식으로 관리 대상의 작업 목록을 제공
   <WR_SelectedActivity>활동</WR_SelectedActivity>
   <WR_SelectedName>이름</WR_SelectedName>
   <WR_SelectedTraits>특성</WR_SelectedTraits>
+  <WR_NoSharedRecommendations>선택한 정착민에게 공통된 추천이 없습니다.</WR_NoSharedRecommendations>
 </LanguageData>

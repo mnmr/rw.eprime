@@ -8,12 +8,12 @@ Rol seçenekleri, Hariç tutulan roller dışındaki tüm rolleri alfabetik list
 ![Demircinin açık rol seçenekleri](role-options-expanded.png)
 
 <!-- l10n:b-3bf9b89f299d -->
-- **Koloni önemi**: Önemli, rolü kolonicinin satırında aynı güçteki üretim işlerinin üstüne taşır; İsteğe bağlı sona yaklaştırır.
-- **Zaman gereksinimi**: yarı zamanlı görevler aynı güçteki tam zamanlı işlerden önce, fırsat buldukça yapılan dolgu işleri en sonra gelir.
-- **Tekrarlayan lider cezası**: tek bir üstün çalışanın (motorun lider seçiminin) her rolü üstlenmesini caydırır; bunun uygun olduğu roller için kapatın.
-- **Atama ölçeklendirmesi**: Koloni asgarisi bir çalışan sayısı, Kapsam ise tam çalışan sayısına yuvarlanan bir koloni yüzdesi belirler. Motor bu iki sayıdan büyük olanı kullanır. Eğitim rolleri bazı yerleri doldurabilir; Koloni asgarisinin sıfırdan büyük olması hedef rolün kendisine bir yer ayırır.
-- **Beceriler**: iş türleri ile kullanılan, geliştirilen ve koşullu beceriler rolün işlerinden türetilir. Beceri ekle kesin koşul koyar: o becerisi devre dışı kolonicilere rol asla önerilmez.
-- **Eğitim yolu**: [ayrı konusunda](topic:training-paths) anlatılır.
+- **Koloni önemi**: Önemli roller daha erken bir atama sırası alır (daha yüksek öncelik). İsteğe bağlı roller sona doğru itilir (daha düşük öncelik).
+- **Zaman gereksinimi**: Yarı zamanlı görevler, (aynı öncelikte) tam zamanlı işlerden önce atanır; fırsat buldukça yapılan işler ikisinden de sonra gelir.
+- **Tekrarlayan lider cezası**: Tek bir üstün çalışanın (motorun lider seçiminin) her rol için seçilmesini caydırır. Tek bir kolonicinin üstüne yığılabilecek roller için cezayı kaldırın.
+- **Atama ölçeklendirmesi**: Koloni asgarisi, rolü doğrudan atama olarak alacak asgari çalışan sayısıdır. Kapsam, Koloni asgarisinden büyükse ek çalışanları da işe katar (bunlar onun yerine bir eğitim rolü alabilir).
+- **Beceriler**: İş türleri ile kullanılan, geliştirilen ve koşullu beceriler rolün işlerinden türetilir. Beceri ekle kesin bir koşul getirir: o becerisi devre dışı olan koloniciye rol asla önerilmez.
+- **Eğitim yolu**: [Ayrı konusunda](topic:training-paths) anlatılır.
 
 <!-- l10n:b-3a9a715aea56 -->
-Hazır roller önceden ayarlanmıştır; bu seçeneklerle kendi tercihinizi uygularsınız.
+Bu seçenekleri değiştirerek önerileri kendi tercihlerinize göre yönlendirebilirsiniz.

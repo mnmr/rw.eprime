@@ -54,6 +54,21 @@ namespace EPrimeReadouts.Patches
             }
         }
 
+        /// The panel's pointer input, run after the window stack for the
+        /// event the panel just drew (see Patch_WindowStackOnGUI). A no-op
+        /// unless the panel drew this event; faults step down the same ladder.
+        internal static void LateInput()
+        {
+            try
+            {
+                ReadoutPanel.LateInput();
+            }
+            catch (System.Exception exception)
+            {
+                StepDown(exception);
+            }
+        }
+
         private static void StepDown(System.Exception exception)
         {
             faultCount++;

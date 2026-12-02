@@ -732,12 +732,15 @@ namespace WorkRoles.UI
             if (pendingSelectFromGame)
             {
                 pendingSelectFromGame = false;
+                // Every listed pawn selected in the game (on the map or by
+                // another mod's table) becomes the row selection.
                 List<Pawn> gameSelection = Find.Selector.SelectedPawns;
                 for (int i = 0; i < gameSelection.Count; i++)
                     if (ContainsPawn(pawns, gameSelection[i]))
                     {
-                        selection.Click(gameSelection[i]);
-                        break;
+                        if (selection.Count == 0) selection.Click(gameSelection[i]);
+                        else if (!selection.Contains(gameSelection[i]))
+                            selection.Toggle(gameSelection[i]);
                     }
             }
             // Departed pawns drop out without resetting the remaining selection.
@@ -776,11 +779,20 @@ namespace WorkRoles.UI
                     }
             }
 
-            // A multi-selection has no stats panel: the table takes its space.
+            // A multi-selection has no stats panel: the table takes its
+            // space, less the shared recommendations when those are shown.
             bool multiSelected = selection.Count > 1;
-            float statsPanelH = multiSelected ? 0f
+            SharedRecommendationSnapshot? sharedRecs =
+                multiSelected && RecommendationsShown
+                    ? recommendationState.SharedSnapshot(store, selection, pawns,
+                        rosterState.Catalog(store), PawnListStamp,
+                        rect.width - 2f * StatsPadding, externalSnapshotProvider)
+                    : null;
+            float statsPanelH = multiSelected
+                ? (sharedRecs == null ? 0f
+                    : sharedRecs.Height + 2f * CompactGridPadding)
                 : StatsPanelHeight(selectedPawn, rect.width);
-            float tableBottom = multiSelected
+            float tableBottom = multiSelected && sharedRecs == null
                 ? rect.yMax
                 : rect.yMax - statsPanelH - StatsPanelMargin;
             FilterControlMetrics filterMetrics = FilterMetrics();
@@ -815,9 +827,99 @@ namespace WorkRoles.UI
                     rect.width, Mathf.Clamp(
                         rect.yMax - tableBottom - StatsPanelMargin,
                         0f, statsPanelH)), store);
+            else if (sharedRecs != null)
+                DrawSharedRecommendations(new Rect(rect.x,
+                    tableBottom + StatsPanelMargin, rect.width, Mathf.Clamp(
+                        rect.yMax - tableBottom - StatsPanelMargin,
+                        0f, statsPanelH)), sharedRecs);
 
             RoleChipUI.DrawDragGhost();
             RoleDrag.ResolveMouseUp();
+        }
+
+        /// The multi-selection panel: the roles recommended for every
+        /// selected colonist. A click assigns the role to each colonist who
+        /// lacks it, at that colonist's own recommended position.
+        private static void DrawSharedRecommendations(Rect rect,
+            SharedRecommendationSnapshot shared)
+        {
+            GameFont oldFont = Text.Font;
+            TextAnchor oldAnchor = Text.Anchor;
+            bool oldWordWrap = Text.WordWrap;
+            Color oldColor = GUI.color;
+            try
+            {
+                PixelBox.SolidWithOutline(
+                    rect, WrStyle.PanelBackground, WrStyle.PanelOutline);
+                float x = rect.x + StatsPadding;
+                float y = rect.y + CompactGridPadding;
+                // Same line box and one-pixel label offset as the chips.
+                float uiScale = Prefs.UIScale > 0f ? Prefs.UIScale : 1f;
+                float labelY = (Mathf.Round(y * uiScale) + 1f) / uiScale;
+                Text.Font = GameFont.Small;
+                Text.Anchor = TextAnchor.MiddleLeft;
+                Text.WordWrap = false;
+                GUI.color = WrStyle.CaptionText;
+                Rect header = shared.HeaderRect;
+                Widgets.Label(new Rect(x + header.x, labelY, header.width,
+                    header.height), shared.HeaderLabel);
+                if (shared.ChipCount == 0)
+                {
+                    Rect empty = shared.EmptyRect;
+                    Widgets.Label(new Rect(x + empty.x, labelY, empty.width,
+                        empty.height), shared.EmptyLabel);
+                }
+                GUI.color = Color.white;
+                Text.Anchor = TextAnchor.UpperLeft;
+                for (int i = 0; i < shared.ChipCount; i++)
+                {
+                    SharedRecommendationChip chip = shared.ChipAt(i);
+                    Rect local = chip.Rect;
+                    var chipRect = new Rect(x + local.x, y + local.y,
+                        local.width, local.height);
+                    // Closure only on the pass that can consume it.
+                    System.Action? onClick = null;
+                    Event press = Event.current;
+                    if (press.type == EventType.MouseDown && press.button == 0
+                        && chipRect.Contains(press.mousePosition))
+                    {
+                        SharedRecommendationChip clicked = chip;
+                        onClick = () => clicked.Assign();
+                    }
+                    RoleChipUI.Draw(chipRect, chip.Chip, ChipStyle.Normal,
+                        showRemove: false, dragSource: null, onClick: onClick,
+                        fadeLabelWidth: chip.FadeLabelWidth);
+                }
+            }
+            finally
+            {
+                Text.Font = oldFont;
+                Text.Anchor = oldAnchor;
+                Text.WordWrap = oldWordWrap;
+                GUI.color = oldColor;
+            }
+        }
+
+        /// Mirrors the row selection onto the game's selector after the
+        /// player changes it here, so the map and other mods' tables follow.
+        /// Only pawns spawned on the current map: selecting any other would
+        /// switch maps and jump the camera. Per-player and never synced.
+        private void PushSelectionToGame()
+        {
+            selectionScratch.Clear();
+            selection.CopyOrdered(ListedPawns(), selectionScratch);
+            Map? map = Find.CurrentMap;
+            Selector selector = Find.Selector;
+            bool cleared = false;
+            for (int i = 0; i < selectionScratch.Count; i++)
+            {
+                Pawn pawn = selectionScratch[i];
+                if (!pawn.Spawned || pawn.Map != map) continue;
+                if (!cleared) { selector.ClearSelection(); cleared = true; }
+                selector.Select(pawn, playSound: false,
+                    forceDesignatorDeselect: false);
+            }
+            selectionScratch.Clear();
         }
 
         private static bool ContainsPawn(IReadOnlyList<Pawn> pawns,
@@ -3146,6 +3248,7 @@ namespace WorkRoles.UI
             if (ev.control && ev.keyCode == KeyCode.A)
             {
                 selection.SelectAll(FlattenSections(AllSections()));
+                PushSelectionToGame();
                 return true;
             }
 
@@ -3212,6 +3315,7 @@ namespace WorkRoles.UI
                 selection.Toggle(pawn);
             else
                 selection.Click(pawn);
+            PushSelectionToGame();
         }
 
         private enum PalettePlacement { Last, AfterBasics, Recommended }
@@ -3361,6 +3465,7 @@ namespace WorkRoles.UI
                     additive: false);
             else
                 selection.Click(pawn);
+            PushSelectionToGame();
             EnsureSelectedVisible();
         }
 
@@ -4717,7 +4822,7 @@ namespace WorkRoles.UI
                 // that can consume it (left mouse-down inside this chip).
                 System.Action? onClick = null;
                 var pressEvent = Event.current;
-                if (!chip.Suppressed && pressEvent.type == EventType.MouseDown && pressEvent.button == 0
+                if (pressEvent.type == EventType.MouseDown && pressEvent.button == 0
                     && chipRect.Contains(pressEvent.mousePosition))
                 {
                     Pawn capturedPawn = row.Pawn;

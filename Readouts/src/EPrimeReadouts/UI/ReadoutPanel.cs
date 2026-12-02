@@ -19,10 +19,21 @@ namespace EPrimeReadouts.UI
         private const float ClearColW = 22f;
         private const string SearchControlName = "EPR.SearchField";
 
-        // The readout runs before the window stack in the OnGUI order, so any
-        // event it consumes never reaches a window drawn over it. While a
-        // window owns the cursor the panel renders inert.
+        // The readout draws before the main buttons, alerts and the window
+        // stack, so everything those draw sits on top of it. An event the
+        // panel used while drawing would never reach them, so pointer input
+        // for the panel body is taken in LateInput, after the window stack:
+        // whatever is on top has had its chance by then. Window contents are
+        // not ordered that way on every engine (Waylith runs them after the
+        // root pass), so while a window owns the cursor the panel is inert.
         private static bool inputBlocked;
+        // Body geometry of the current event's draw pass, for LateInput.
+        // Written by every drawn non-layout event and consumed by the same
+        // event's LateInput; Hide clears the flag.
+        private static bool lateInputPending;
+        private static int lateInputFrame = -1;
+        private static Rect lateViewport;
+        private static float lateMaxScroll;
         private static readonly PanelClickTracker contentClick =
             new PanelClickTracker();
         private static DrawModel? pressedDraw;
@@ -247,6 +258,7 @@ namespace EPrimeReadouts.UI
             builtInput = null;
             builtUiRevision = -1;
             inputBlocked = false;
+            lateInputPending = false;
             CancelContentPress();
             searchFieldFocused = false;
             SearchText = "";
@@ -459,8 +471,22 @@ namespace EPrimeReadouts.UI
             float contentW = draw.Model.TotalWidth;
             bool scrolling = totalH > maxContentH;
             float contentH = scrolling ? maxContentH : totalH;
-            HandleScrollWheel(scrolling ? totalH - contentH : 0f,
-                new Rect(x, y + SearchRowH, contentW, contentH));
+            lateViewport = new Rect(x, y + SearchRowH, contentW, contentH);
+            lateMaxScroll = scrolling ? totalH - contentH : 0f;
+            lateInputFrame = Time.frameCount;
+            lateInputPending = true;
+            // The panel owns its scroll offset (no scroll view, which would
+            // take the wheel before anything drawn over the panel): keep it
+            // in range when the content or the viewport changes, before the
+            // offset is presented.
+            if (scrolling)
+            {
+                Verse.Steam.SteamDeck.HandleTouchScreenScrollViewScroll(
+                    lateViewport, ref scroll);
+                scroll = new Vector2(
+                    0f, Mathf.Clamp(scroll.y, 0f, lateMaxScroll));
+            }
+            else scroll = Vector2.zero;
 
             // Direct drawing covers every frame the cached surfaces do not:
             // before they exist, and any repaint on which presenting them
@@ -483,14 +509,12 @@ namespace EPrimeReadouts.UI
             y += SearchRowH;
 
             var outRect = new Rect(x, y, contentW, contentH);
-            var viewRect = new Rect(0f, 0f, contentW, totalH);
-            if (scrolling) Widgets.BeginScrollView(
-                outRect, ref scroll, viewRect, showScrollbars: false);
-            else
-            {
-                scroll = Vector2.zero;
-                Widgets.BeginGroup(outRect);
-            }
+            // The viewport clips; while scrolling, an inner group shifts the
+            // content by the offset (whole logical units, as a scroll view
+            // does), so drawing and hit tests below use content coordinates.
+            Widgets.BeginGroup(outRect);
+            if (scrolling) Widgets.BeginGroup(new Rect(
+                0f, -Mathf.Round(scroll.y), contentW, totalH));
             try
             {
                 float viewportTop = scrolling ? scroll.y : 0f;
@@ -515,13 +539,14 @@ namespace EPrimeReadouts.UI
                             new Vector2(x, y - (scrolling ? scroll.y : 0f)),
                             outRect, RasterScale());
                 }
-                HandleContentInput(
-                    store, viewportTop, viewportBottom);
+                if (repaint && !inputBlocked)
+                    DrawHitFeedback(HitAt(Event.current.mousePosition,
+                        viewportTop, viewportBottom));
             }
             finally
             {
-                if (scrolling) Widgets.EndScrollView();
-                else Widgets.EndGroup();
+                if (scrolling) Widgets.EndGroup();
+                Widgets.EndGroup();
             }
             if (direct && glyphsDirect && !PanelDirectGlyphs.UsesGuiClip)
                 directGlyphs.Draw(
@@ -529,8 +554,6 @@ namespace EPrimeReadouts.UI
                     outRect, RasterScale());
 
             EnsureHotRects(x, settings.offsetY, y, outRect, scroll.y);
-
-            ConsumeStrayEvents();
 
             ObserveBufferInputs(settings);
         }
@@ -653,12 +676,45 @@ namespace EPrimeReadouts.UI
             }
         }
 
-        private static void HandleContentInput(
-            ReadoutStore store, float viewportTop, float viewportBottom)
+        /// Pointer input for the panel body (slots, tier markers, the wheel
+        /// and clicks that must not fall through to the map), called after
+        /// the window stack has run for the same event. Anything drawn over
+        /// the panel has already seen the event, and what it used is no
+        /// longer a mouse event here.
+        internal static void LateInput()
         {
+            if (!lateInputPending) return;
+            lateInputPending = false;
+            if (lateInputFrame != Time.frameCount || draw == null) return;
             var evt = Event.current;
-            bool isDrag = evt.type == EventType.MouseDrag;
-            bool isRelease = evt.type == EventType.MouseUp && evt.button == 0;
+            EventType type = evt.type;
+            if (type == EventType.ScrollWheel)
+            {
+                HandleScrollWheel(evt);
+                return;
+            }
+            if (type != EventType.MouseDown && type != EventType.MouseUp
+                && type != EventType.MouseDrag)
+            {
+                // A release that something above the panel used ends the
+                // gesture without activating anything.
+                if (evt.rawType == EventType.MouseUp && evt.button == 0)
+                    CancelContentPress();
+                return;
+            }
+            ReadoutStore? store = ReadoutStore.Current;
+            if (store == null) return;
+
+            // Root screen space to content coordinates, as inside Draw's
+            // content group.
+            float viewportTop = lateMaxScroll > 0f ? Mathf.Round(scroll.y) : 0f;
+            float viewportBottom = viewportTop + lateViewport.height;
+            var mouse = new Vector2(
+                evt.mousePosition.x - lateViewport.x,
+                evt.mousePosition.y - lateViewport.y + viewportTop);
+
+            bool isDrag = type == EventType.MouseDrag;
+            bool isRelease = type == EventType.MouseUp && evt.button == 0;
             PanelPointerPolicy pointerPolicy = PanelPointerPolicy.For(
                 contentClick.OwnsPointer, inputBlocked, isDrag, isRelease);
             if (pointerPolicy.ConsumeEvent)
@@ -672,7 +728,7 @@ namespace EPrimeReadouts.UI
                 PanelHitTarget releasedOver =
                     pointerPolicy.ResolveReleaseTarget
                     && ReferenceEquals(pressedDraw, draw)
-                        ? HitAt(evt.mousePosition, viewportTop, viewportBottom)
+                        ? HitAt(mouse, viewportTop, viewportBottom)
                         : PanelHitTarget.None;
                 PanelHitTarget clicked = contentClick.Release(releasedOver);
                 bool additive = pressedAdditive;
@@ -683,25 +739,23 @@ namespace EPrimeReadouts.UI
                 return;
             }
 
-            if (inputBlocked) return;
-            if (evt.type == EventType.Repaint)
-            {
-                DrawHitFeedback(HitAt(
-                    evt.mousePosition, viewportTop, viewportBottom));
-                return;
-            }
-
-            if (evt.type == EventType.MouseDown && evt.button == 0)
+            if (inputBlocked || type != EventType.MouseDown) return;
+            if (evt.button == 0)
             {
                 PanelHitTarget target = HitAt(
-                    evt.mousePosition, viewportTop, viewportBottom);
-                if (target.Kind == PanelHitKind.None) return;
-                contentClick.Press(target);
-                pressedDraw = draw;
-                pressedAdditive = evt.shift;
-                evt.Use();
-                return;
+                    mouse, viewportTop, viewportBottom);
+                if (target.Kind != PanelHitKind.None)
+                {
+                    contentClick.Press(target);
+                    pressedDraw = draw;
+                    pressedAdditive = evt.shift;
+                    evt.Use();
+                    return;
+                }
             }
+            // Anything else pressed on the panel must not leak to the map
+            // (clicks would select things).
+            if (IsOverPoint(evt.mousePosition)) evt.Use();
         }
 
         private static PanelHitTarget HitAt(
@@ -905,30 +959,19 @@ namespace EPrimeReadouts.UI
         private static readonly Color DirectGearTint = new Color(1f, 0.82f, 0.55f);
 
         /// The wheel over the panel (content or header) scrolls it and never
-        /// reaches the map. Applied here, before presentation and before the
-        /// scroll view: Unity's own scroll view would apply the delta only on
-        /// the next BeginScrollView, so the following repaint would present
-        /// the old offset while hover and tooltips used the new one. While
-        /// scrolling, the whole viewport takes the wheel (as the scroll view
-        /// did), including gaps between groups.
-        private static void HandleScrollWheel(float maxScroll, Rect viewport)
-        {
-            var evt = Event.current;
-            if (evt.type != EventType.ScrollWheel || inputBlocked) return;
-            if (!IsOverPoint(evt.mousePosition)
-                && !(maxScroll > 0f && viewport.Contains(evt.mousePosition))) return;
-            scroll.y = Mathf.Clamp(scroll.y + evt.delta.y * 20f, 0f, maxScroll);
-            evt.Use();
-        }
-
-        /// Anything not consumed by a control inside the panel must not leak
-        /// to the map (clicks would select things).
-        private static void ConsumeStrayEvents()
+        /// reaches the map. The offset changes during the wheel event, so the
+        /// next repaint presents it and resolves hover and tooltips against
+        /// the same value. While scrolling, the whole viewport takes the
+        /// wheel, including gaps between groups.
+        private static void HandleScrollWheel(Event evt)
         {
             if (inputBlocked) return;
-            var evt = Event.current;
-            if (evt.type == EventType.MouseDown && IsOverPoint(evt.mousePosition))
-                evt.Use();
+            if (!IsOverPoint(evt.mousePosition)
+                && !(lateMaxScroll > 0f
+                    && lateViewport.Contains(evt.mousePosition))) return;
+            scroll.y = Mathf.Clamp(
+                scroll.y + evt.delta.y * 20f, 0f, lateMaxScroll);
+            evt.Use();
         }
 
         private static bool NeedsStructuralRebuild(
@@ -1130,6 +1173,7 @@ namespace EPrimeReadouts.UI
         private static void Hide()
         {
             searchFieldFocused = false;
+            lateInputPending = false;
             CancelContentPress();
             if (!hotVisible) return;
             hotRects.Clear();

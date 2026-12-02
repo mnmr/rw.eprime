@@ -52,19 +52,31 @@ namespace QualityJobs.UI
         internal static void Closed(Window window) => panels.Remove(window);
         internal static void Reset() => panels = new ConditionalWeakTable<Window, BillQualityPanel>();
 
-        // This replaces only Window's virtual contents CALL, not the contents
-        // implementation. The original virtual dispatch and every other mod's
-        // patches still run on the same window. Vanilla's proportional columns
-        // share the available width on compact screens; the QJ column keeps its
-        // measured width. This geometry changes only on open/resolution events.
-        internal static void DrawContents(Window window, Rect rect)
+        // The panel and full rect of the window whose contents are being drawn
+        // right now; null for every window without a panel.
+        private static BillQualityPanel? drawing;
+        private static Rect drawingRect;
+
+        // These two calls bracket Window's own virtual contents call, which
+        // stays in place: the window's contents are never run from Quality Jobs
+        // code, so profilers bill them to the window, not to this mod. Vanilla's
+        // proportional columns share the available width on compact screens;
+        // the QJ column keeps its measured width. This geometry changes only on
+        // open/resolution events.
+        internal static Rect BeforeContents(Rect rect, Window window)
         {
-            if (!panels.TryGetValue(window, out BillQualityPanel? panel))
-            { window.DoWindowContents(rect); return; }
-            Rect original = rect;
-            original.width -= BillQualityPanel.PanelWidth;
-            window.DoWindowContents(original);
-            using (GuiStateScope.Capture()) panel.Draw(rect);
+            if (!panels.TryGetValue(window, out drawing)) { drawing = null; return rect; }
+            drawingRect = rect;
+            rect.width -= BillQualityPanel.PanelWidth;
+            return rect;
+        }
+
+        internal static void AfterContents()
+        {
+            BillQualityPanel? panel = drawing;
+            if (panel == null) return;
+            drawing = null;
+            using (GuiStateScope.Capture()) panel.Draw(drawingRect);
         }
     }
 
@@ -93,14 +105,18 @@ namespace QualityJobs.UI
         private static IEnumerable<CodeInstruction> Transpiler(IEnumerable<CodeInstruction> instructions)
         {
             var original = AccessTools.Method(typeof(Window), nameof(Window.DoWindowContents));
-            var draw = AccessTools.Method(typeof(BillWindowIntegration), nameof(BillWindowIntegration.DrawContents));
+            var before = AccessTools.Method(typeof(BillWindowIntegration), nameof(BillWindowIntegration.BeforeContents));
+            var after = AccessTools.Method(typeof(BillWindowIntegration), nameof(BillWindowIntegration.AfterContents));
             var result = new List<CodeInstruction>(instructions);
             int matches = 0;
             for (int i = 0; i < result.Count; i++)
             {
                 if (!result[i].Calls(original)) continue;
-                result[i].opcode = OpCodes.Call;
-                result[i].operand = draw;
+                // Stack is [window, rect]: swap in the narrowed rect, leave the call.
+                result.Insert(i, new CodeInstruction(OpCodes.Ldarg_0));
+                result.Insert(i + 1, new CodeInstruction(OpCodes.Call, before));
+                result.Insert(i + 3, new CodeInstruction(OpCodes.Call, after));
+                i += 3;
                 matches++;
             }
             if (matches != 1)

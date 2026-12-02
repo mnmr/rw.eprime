@@ -455,9 +455,9 @@ Việc không bị ngắt. Thông báo chỉ hiện một lần mỗi bản lưu
   <WR_RoleCategoryOptional>Tùy chọn</WR_RoleCategoryOptional>
   <WR_RoleCategoryTip>Mức quan trọng của việc giữ vai trò này khi lập kế hoạch khu định cư. "Chưa đặt" để vai trò chưa phân loại.</WR_RoleCategoryTip>
   <WR_RoleColonyMinLabel>Tối thiểu mỗi khu:</WR_RoleColonyMinLabel>
-  <WR_RoleColonyMinTip>Số người làm tối thiểu cần dự tính cho công việc của vai trò này. Vai trò rèn luyện có thể đảm nhiệm một số vị trí: đặt giá trị lớn hơn không sẽ dành một vị trí cho chính vai trò này. Bộ máy dùng số lớn hơn giữa mức tối thiểu này và số người tính từ Tỷ lệ nhân lực.</WR_RoleColonyMinTip>
+  <WR_RoleColonyMinTip>Số người tối thiểu trực tiếp giữ vai trò này. Vai trò rèn luyện không bao giờ chiếm các vị trí này. Bộ máy dùng số lớn hơn giữa mức tối thiểu này và số người tính từ Tỷ lệ nhân lực.</WR_RoleColonyMinTip>
   <WR_RoleCoverageLabel>Tỷ lệ nhân lực:</WR_RoleCoverageLabel>
-  <WR_RoleCoverageTip>Dự tính số người theo tỷ lệ phần trăm dân số này, làm tròn thành số người nguyên. Bộ máy dùng số lớn hơn giữa số này và Tối thiểu mỗi khu. Vai trò rèn luyện có thể đảm nhiệm một số vị trí.</WR_RoleCoverageTip>
+  <WR_RoleCoverageTip>Dự tính số người theo tỷ lệ phần trăm dân số này, làm tròn thành số người nguyên. Bộ máy dùng số lớn hơn giữa số này và Tối thiểu mỗi khu. Vai trò rèn luyện có thể đảm nhiệm các vị trí vượt quá Tối thiểu mỗi khu.</WR_RoleCoverageTip>
   <WR_RoleDisplayCaption>Hiện vai trò</WR_RoleDisplayCaption>
   <WR_RoleJobIncapable>không làm được việc này</WR_RoleJobIncapable>
   <WR_RoleJobNoRangedWeapon>không có vũ khí tầm xa</WR_RoleJobNoRangedWeapon>
@@ -685,4 +685,5 @@ Tắt: không hiện dấu hiệu.</WR_OptChipMarkersTip>
   <WR_SelectedActivity>Hoạt động</WR_SelectedActivity>
   <WR_SelectedName>Tên</WR_SelectedName>
   <WR_SelectedTraits>Đặc điểm</WR_SelectedTraits>
+  <WR_NoSharedRecommendations>Các cư dân đã chọn không có đề xuất chung.</WR_NoSharedRecommendations>
 </LanguageData>

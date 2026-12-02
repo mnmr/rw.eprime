@@ -121,9 +121,9 @@
   <WR_RecSkillsSection>Habilidades</WR_RecSkillsSection>
   <WR_RecScalingSection>Escala de asignaciones</WR_RecScalingSection>
   <WR_RoleColonyMinLabel>Mínimo de la colonia:</WR_RoleColonyMinLabel>
-  <WR_RoleColonyMinTip>Número mínimo de trabajadores previsto para el trabajo de este rol. Los roles de formación pueden cubrir algunas plazas: un valor superior a cero reserva una plaza para el propio rol. El motor usa el mayor de estos valores: este mínimo o el número de trabajadores calculado a partir de Cobertura.</WR_RoleColonyMinTip>
+  <WR_RoleColonyMinTip>Número mínimo de trabajadores que tienen este rol en sí. Los roles de formación nunca cubren estas plazas. El motor usa el mayor de estos valores: este mínimo o el número de trabajadores calculado a partir de Cobertura.</WR_RoleColonyMinTip>
   <WR_RoleCoverageLabel>Cobertura:</WR_RoleCoverageLabel>
-  <WR_RoleCoverageTip>Porcentaje de la colonia previsto, redondeado a un número entero de trabajadores. El motor usa el mayor de estos valores: este número o Mínimo de la colonia. Los roles de formación pueden cubrir algunas plazas.</WR_RoleCoverageTip>
+  <WR_RoleCoverageTip>Porcentaje de la colonia previsto, redondeado a un número entero de trabajadores. El motor usa el mayor de estos valores: este número o Mínimo de la colonia. Los roles de formación pueden cubrir las plazas por encima del Mínimo de la colonia.</WR_RoleCoverageTip>
   <WR_RoleCategoryLabel>Importancia para la colonia:</WR_RoleCategoryLabel>
   <WR_RoleCategoryTip>Importancia de cubrir este rol al planificar la colonia. «Sin definir» deja el rol sin clasificar.</WR_RoleCategoryTip>
   <WR_RoleCategoryNone>Sin definir</WR_RoleCategoryNone>
@@ -685,4 +685,5 @@ Desactivados: sin marcadores.</WR_OptChipMarkersTip>
   <WR_SelectedActivity>Actividad</WR_SelectedActivity>
   <WR_SelectedName>Nombre</WR_SelectedName>
   <WR_SelectedTraits>Rasgos</WR_SelectedTraits>
+  <WR_NoSharedRecommendations>Los colonos seleccionados no comparten recomendaciones.</WR_NoSharedRecommendations>
 </LanguageData>

@@ -189,7 +189,7 @@ public class RecommendationSnapshotCacheTests
         basics.AutoAssign = true;
         target.Enabled = roleEnabled;
         training.Enabled = roleEnabled;
-        RecsTestBed.Require(target, 2, 100);
+        RecsTestBed.Require(target, 1, 100);
         var pawn = new PawnView
         {
             CapableWorkTypes = { "Crafting", "Training", "Hauling" },

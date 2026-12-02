@@ -22,4 +22,14 @@ namespace EPrimeReadouts.Patches
                     || TextInputCapture.Active;
         }
     }
+
+    /// The readout is drawn before the main buttons, the alerts and the
+    /// window stack (inspect tab buttons, gizmo extras, other mods' overlays),
+    /// so all of those sit on top of it. The panel takes its pointer input
+    /// here, once they have handled the event, and before map clicks.
+    [HarmonyPatch(typeof(WindowStack), nameof(WindowStack.WindowStackOnGUI))]
+    public static class Patch_WindowStackOnGUI
+    {
+        public static void Postfix() => Patch_ResourceReadout.LateInput();
+    }
 }

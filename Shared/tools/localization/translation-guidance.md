@@ -109,5 +109,10 @@ because its introductory context changed even though its own English is equal.
 Retain its current translation when that context does not require a wording change.
 Legacy page keys without a block ID still require the complete page/frontmatter.
 
+When help names a control, tab, work mode or other on-screen label of a
+third-party mod, keep the label in the language that mod displays it in. A mod
+that ships English text only (Prison Expanded's "Prison" tab and "prison guard"
+work mode) keeps its English labels; translate only the surrounding sentence.
+
 Identical English text is legitimate for brands, identifiers and some cognates.
 Do not invent a different translation merely to avoid exact equality.

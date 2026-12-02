@@ -1,0 +1,20 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- 1.6 build of the same probe, for the run with Numbers (a 1.6-only mod). -->
+  <PropertyGroup>
+    <TargetFramework>net472</TargetFramework>
+    <LangVersion>10</LangVersion>
+    <AssemblyName>WorkRoles.SelectionSyncProbe</AssemblyName>
+    <OutputPath>../Probe/1.6/Assemblies/</OutputPath>
+    <AppendTargetFrameworkToOutputPath>false</AppendTargetFrameworkToOutputPath>
+    <GenerateDependencyFile>false</GenerateDependencyFile>
+    <EnableDefaultCompileItems>false</EnableDefaultCompileItems>
+  </PropertyGroup>
+  <ItemGroup>
+    <Compile Include="../Probe.cs" />
+    <PackageReference Include="Krafs.Rimworld.Ref" Version="1.6.4871" />
+    <PackageReference Include="Lib.Harmony" Version="2.4.3" ExcludeAssets="runtime" />
+    <PackageReference Include="Microsoft.NETFramework.ReferenceAssemblies" Version="1.0.3" PrivateAssets="all" />
+    <Reference Include="WorkRoles" HintPath="../../../../mod/1.6/Assemblies/WorkRoles.dll" Private="false" />
+    <Reference Include="WorkRoles.Core" HintPath="../../../../mod/1.6/Assemblies/WorkRoles.Core.dll" Private="false" />
+  </ItemGroup>
+</Project>

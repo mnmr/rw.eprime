@@ -33,6 +33,9 @@ Selecciónalos primero: clic en un nombre, Mayús+clic en otro para incluir el i
 <!-- l10n:b-9d1cb80ee3d7 -->
 ![Tres colonos seleccionados](selected-rows.png)
 
+<!-- l10n:selection-follows-game -->
+La selección se comparte con el juego. Los colonos seleccionados en el mapa, o en la tabla de otro mod, aparecen seleccionados aquí al abrir la pestaña. Los colonos que selecciones aquí quedan seleccionados en el mapa, siempre que estén en el mapa que estás viendo.
+
 <!-- l10n:b-04bce3f932d8 -->
 Un clic con modificador en la paleta asigna el rol a todos ellos. La tecla decide su posición:
 
@@ -42,4 +45,4 @@ Un clic con modificador en la paleta asigna el rol a todos ellos. La tecla decid
 - Alt+clic: donde lo situaría el [motor de recomendaciones](topic:recommendations) para cada colono.
 
 <!-- l10n:b-ca2be739e738 -->
-Se omite a quienes ya tengan el rol. Con varios seleccionados se oculta el [panel del colono](topic:selected-panel); selecciona uno solo para recuperarlo.
+Se omite a quienes ya tengan el rol. Con varios colonos seleccionados se oculta el [panel del colono](topic:selected-panel). Si las recomendaciones están activadas, en su lugar aparecen los roles recomendados para todos ellos (véase [Aplicar roles individuales](topic:cherry-picking)). Haz clic en un solo colono para recuperar el panel.

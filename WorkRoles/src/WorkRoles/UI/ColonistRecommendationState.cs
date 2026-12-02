@@ -151,6 +151,13 @@ namespace WorkRoles.UI
             previewLanguageRevision = -1;
             previewWidth = -1f;
             preview = null;
+            sharedOwner = null;
+            sharedPlans = null;
+            sharedCatalog = null;
+            sharedSelectionRevision = sharedMetricRevision = -1;
+            sharedDefinitionRevision = sharedLanguageRevision = -1;
+            sharedWidth = -1f;
+            shared = null;
         }
 
         internal IReadOnlyList<PawnFixPlan> Plans(Pawn? anchor, ScopeCacheStamp stamp,
@@ -374,6 +381,149 @@ namespace WorkRoles.UI
                 new Rect(0f, 0f, prefixWidth, RoleChipUI.Height),
                 new Rect(width - 106f, viewport.height - RoleChipUI.Height,
                     106f, RoleChipUI.Height), viewport);
+        }
+
+        // Owner: Colonists window. Key: RoleStore, selection revision, the
+        // keyed colony fix-plan list identity (rebuilt on every assignment,
+        // roster, catalog, rule and tuning change), roster catalog identity,
+        // chip metric, definition and language revisions, panel width.
+        // Value: immutable SharedRecommendationSnapshot: the roles every
+        // selected colonist is recommended and at least one lacks, as chips
+        // with wrapped geometry and, per chip, the colonists still lacking
+        // the role with their own recommended insert index.
+        // Refresh: immediate on the next read after a key change. Equality:
+        // none; every key change republishes. Teardown: ClearPreview (Reset,
+        // language invalidation, ReleaseSnapshots).
+        private RoleStore? sharedOwner;
+        private int sharedSelectionRevision = -1;
+        private IReadOnlyList<PawnFixPlan>? sharedPlans;
+        private ColonistsRosterCatalogSnapshot? sharedCatalog;
+        private int sharedMetricRevision = -1;
+        private int sharedDefinitionRevision = -1;
+        private int sharedLanguageRevision = -1;
+        private float sharedWidth = -1f;
+        private SharedRecommendationSnapshot? shared;
+
+        /// The recommendations shared by a multi-selection. `listed` orders
+        /// the selection; it is read only when the key changed.
+        internal SharedRecommendationSnapshot SharedSnapshot(RoleStore store,
+            ListSelection<Pawn> selection, IReadOnlyList<Pawn> listed,
+            ColonistsRosterCatalogSnapshot catalog, ScopeCacheStamp stamp,
+            float width, Func<Pawn, PawnExternalSnapshot> externalSnapshot)
+        {
+            IReadOnlyList<PawnFixPlan> source = Plans(store,
+                selection.Focus ?? selection.Anchor, stamp, externalSnapshot);
+            if (shared != null && ReferenceEquals(sharedOwner, store)
+                && sharedSelectionRevision == selection.Revision
+                && ReferenceEquals(sharedPlans, source)
+                && ReferenceEquals(sharedCatalog, catalog)
+                && sharedMetricRevision == RoleChipUI.MetricRevision
+                && sharedDefinitionRevision == DefinitionReloadCoordinator.Revision
+                && sharedLanguageRevision == LanguageChangeCoordinator.Revision
+                && sharedWidth == width)
+                return shared;
+            sharedOwner = store;
+            sharedSelectionRevision = selection.Revision;
+            sharedPlans = source;
+            sharedCatalog = catalog;
+            sharedMetricRevision = RoleChipUI.MetricRevision;
+            sharedDefinitionRevision = DefinitionReloadCoordinator.Revision;
+            sharedLanguageRevision = LanguageChangeCoordinator.Revision;
+            sharedWidth = width;
+            var pawns = new List<Pawn>(selection.Count);
+            selection.CopyOrdered(listed, pawns);
+            shared = BuildSharedSnapshot(store, pawns, source, catalog, width);
+            return shared;
+        }
+
+        private static SharedRecommendationSnapshot BuildSharedSnapshot(
+            RoleStore store, List<Pawn> pawns, IReadOnlyList<PawnFixPlan> source,
+            ColonistsRosterCatalogSnapshot catalog, float width)
+        {
+            var targets = new List<List<RoleAssignment>>(pawns.Count);
+            var existing = new List<List<RoleAssignment>?>(pawns.Count);
+            var recommended = new List<IReadOnlyList<int>>(pawns.Count);
+            var held = new List<IReadOnlyList<int>>(pawns.Count);
+            for (int i = 0; i < pawns.Count; i++)
+            {
+                PawnFixPlan? plan = null;
+                for (int p = 0; p < source.Count; p++)
+                    if (ReferenceEquals(source[p].Pawn, pawns[i]))
+                    {
+                        plan = source[p];
+                        break;
+                    }
+                // A colonist outside the keyed plan (another map) has no
+                // recommendation here, so nothing is shared.
+                if (plan == null) { recommended.Clear(); break; }
+                // TryGetValue, not SetFor: a read must not create synced entries.
+                store.pawnSets.TryGetValue(pawns[i], out PawnRoleSet? set);
+                targets.Add(plan.Target);
+                existing.Add(set?.assignments);
+                recommended.Add(RoleIds(plan.Target));
+                held.Add(RoleIds(set?.assignments));
+            }
+            var roleIds = new List<int>();
+            SharedRecommendations.Collect(recommended, held, roleIds);
+
+            var chips = new List<SharedRecommendationChip>(roleIds.Count);
+            for (int i = 0; i < roleIds.Count; i++)
+            {
+                int roleId = roleIds[i];
+                if (!catalog.TryGetChip(roleId, out RoleChipRenderData chip))
+                    continue;
+                var lacking = new List<Pawn>();
+                var indices = new List<int>();
+                for (int p = 0; p < pawns.Count; p++)
+                {
+                    if (RoleIndex(held[p], roleId) >= 0) continue;
+                    lacking.Add(pawns[p]);
+                    indices.Add(RecommendedInsertIndex(roleId, targets[p], existing[p]));
+                }
+                chips.Add(new SharedRecommendationChip(chip,
+                    new Rect(0f, 0f, RoleChipUI.WidthFor(chip, showRemove: false),
+                        RoleChipUI.Height), 0f, lacking, indices));
+            }
+
+            string header = "WR_RecommendedRoles".Translate().ToString();
+            float prefixWidth = RoleChipUI.SmallFitWidth(header);
+            float chipsLeft = prefixWidth + 8f;
+            float chipsWidth = Mathf.Max(0f, width - chipsLeft);
+            var widths = new float[chips.Count];
+            for (int i = 0; i < chips.Count; i++)
+                widths[i] = Mathf.Min(chips[i].Rect.width, chipsWidth);
+            RecommendationChipLayout layout = RecommendationChipLayout.Calculate(
+                widths, chipsWidth, float.MaxValue, RoleChipUI.Height, 4f, 0f);
+            for (int i = 0; i < chips.Count; i++)
+            {
+                float chipWidth = layout.ChipWidth(i);
+                chips[i] = chips[i].WithRect(new Rect(
+                        chipsLeft + layout.ChipLeft(i), layout.ChipTop(i),
+                        chipWidth, RoleChipUI.Height),
+                    chipWidth < chips[i].Rect.width
+                        ? RoleChipUI.SmallFitWidth(chips[i].Chip.Label) : 0f);
+            }
+            return new SharedRecommendationSnapshot(chips, header,
+                "WR_NoSharedRecommendations".Translate().ToString(),
+                new Rect(0f, 0f, prefixWidth, RoleChipUI.Height),
+                new Rect(chipsLeft, 0f, chipsWidth, RoleChipUI.Height),
+                Mathf.Max(RoleChipUI.Height, layout.ContentHeight));
+        }
+
+        private static List<int> RoleIds(List<RoleAssignment>? assignments)
+        {
+            var ids = new List<int>(assignments?.Count ?? 0);
+            if (assignments != null)
+                for (int i = 0; i < assignments.Count; i++)
+                    ids.Add(assignments[i].roleId);
+            return ids;
+        }
+
+        private static int RoleIndex(IReadOnlyList<int> ids, int roleId)
+        {
+            for (int i = 0; i < ids.Count; i++)
+                if (ids[i] == roleId) return i;
+            return -1;
         }
 
         private static int RecommendedInsertIndex(int roleId,
@@ -842,6 +992,62 @@ namespace WorkRoles.UI
         private static bool ColorEquals(Color left, Color right) =>
             left.r == right.r && left.g == right.g && left.b == right.b
             && left.a == right.a;
+    }
+
+    internal readonly struct SharedRecommendationChip
+    {
+        private readonly List<Pawn> lacking;
+        private readonly List<int> insertIndices;
+
+        internal SharedRecommendationChip(RoleChipRenderData chip, Rect rect,
+            float fadeLabelWidth, List<Pawn> lacking, List<int> insertIndices)
+        {
+            Chip = chip;
+            Rect = rect;
+            FadeLabelWidth = fadeLabelWidth;
+            this.lacking = lacking;
+            this.insertIndices = insertIndices;
+        }
+
+        internal RoleChipRenderData Chip { get; }
+        internal Rect Rect { get; }
+        internal float FadeLabelWidth { get; }
+
+        internal SharedRecommendationChip WithRect(Rect rect, float fadeLabelWidth) =>
+            new SharedRecommendationChip(Chip, rect, fadeLabelWidth, lacking, insertIndices);
+
+        /// One synced command per colonist still lacking the role, in list
+        /// order, each at that colonist's own recommended position.
+        internal void Assign()
+        {
+            for (int i = 0; i < lacking.Count; i++)
+                RoleCommands.AssignRole(lacking[i], Chip.RoleId, insertIndices[i]);
+        }
+    }
+
+    internal sealed class SharedRecommendationSnapshot
+    {
+        private readonly List<SharedRecommendationChip> chips;
+
+        internal SharedRecommendationSnapshot(List<SharedRecommendationChip> chips,
+            string headerLabel, string emptyLabel, Rect headerRect, Rect emptyRect,
+            float height)
+        {
+            this.chips = chips;
+            HeaderLabel = headerLabel;
+            EmptyLabel = emptyLabel;
+            HeaderRect = headerRect;
+            EmptyRect = emptyRect;
+            Height = height;
+        }
+
+        internal string HeaderLabel { get; }
+        internal string EmptyLabel { get; }
+        internal Rect HeaderRect { get; }
+        internal Rect EmptyRect { get; }
+        internal float Height { get; }
+        internal int ChipCount => chips.Count;
+        internal SharedRecommendationChip ChipAt(int index) => chips[index];
     }
 
     internal sealed class ColonistRecommendationRenderSnapshot

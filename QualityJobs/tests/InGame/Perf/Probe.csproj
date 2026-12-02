@@ -1,0 +1,10 @@
+<Project Sdk="Microsoft.NET.Sdk">
+ <PropertyGroup><TargetFramework>net10.0</TargetFramework><LangVersion>10</LangVersion><AssemblyName>QualityJobs.PerfProbe</AssemblyName><OutputPath>Probe/1.7/Assemblies/</OutputPath><AppendTargetFrameworkToOutputPath>false</AppendTargetFrameworkToOutputPath><GenerateDependencyFile>false</GenerateDependencyFile><ProduceReferenceAssembly>false</ProduceReferenceAssembly><EnableDefaultCompileItems>false</EnableDefaultCompileItems></PropertyGroup>
+ <ItemGroup><Compile Include="Probe.cs"/></ItemGroup>
+ <ItemGroup>
+  <Reference Include="QualityJobs" HintPath="../../../mod/1.7/Assemblies/QualityJobs.dll" Private="false"/>
+  <Reference Include="QualityJobs.Core" HintPath="../../../mod/1.7/Assemblies/QualityJobs.Core.dll" Private="false"/>
+  <Reference Include="PerformanceAnalyzer" HintPath="C:/Program Files (x86)/Steam/steamapps/workshop/content/294100/2038874626/1.7/Assemblies/PerformanceAnalyzer.dll" Private="false"/>
+ </ItemGroup>
+ <Import Project="../../../../Shared/Build/RimWorld17.props"/>
+</Project>

@@ -59,9 +59,17 @@ namespace QualityJobs.Patches
     {
         // MP's native prefix otherwise serializes only its native designator
         // fields. Capture the complete command before it suppresses input.
+        // The native call is skipped only in multiplayer (where Multiplayer's
+        // own prefix skips it anyway); in single player it runs inside the
+        // copy scope, which the finalizer closes (__state: this call opened it).
         [HarmonyPriority(Priority.First), HarmonyBefore("multiplayer")]
-        private static bool Prefix(Designator_Build __instance, IntVec3 c)
-            => !CopyPlacement.TryIssue(__instance, new[] { c }, multiCell: false);
+        private static bool Prefix(Designator_Build __instance, IntVec3 c, out bool __state)
+            => !CopyPlacement.TryIssue(__instance, new[] { c }, multiCell: false, out __state);
+
+        private static void Finalizer(bool __state)
+        {
+            if (__state) CopyPlacement.EndNativeScope();
+        }
     }
 
     [HarmonyPatch(typeof(Designator), nameof(Designator.DesignateMultiCell))]
@@ -69,8 +77,16 @@ namespace QualityJobs.Patches
     {
         [HarmonyPriority(Priority.First), HarmonyBefore("multiplayer")]
         private static bool Prefix(Designator __instance,
-            System.Collections.Generic.IEnumerable<IntVec3> cells)
-            => __instance is not Designator_Build build
-                || !CopyPlacement.TryIssue(build, cells, multiCell: true);
+            System.Collections.Generic.IEnumerable<IntVec3> cells, out bool __state)
+        {
+            __state = false;
+            return __instance is not Designator_Build build
+                || !CopyPlacement.TryIssue(build, cells, multiCell: true, out __state);
+        }
+
+        private static void Finalizer(bool __state)
+        {
+            if (__state) CopyPlacement.EndNativeScope();
+        }
     }
 }

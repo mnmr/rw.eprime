@@ -60,6 +60,8 @@ namespace QualityJobs
 
         // Command-local scope only: set identically on every client from the
         // payload, released in finally. No selection or pending input is read.
+        // In single player the same scope wraps the native designate call
+        // (TryIssue opens it, the patch finalizer closes it).
         private static CopyPlacementValues? applying;
         private static Map? applyingMap;
 
@@ -69,9 +71,17 @@ namespace QualityJobs
 
         internal static void ClearInput() => pending.Clear();
 
+        /// Returns true when the placement was issued as a synced command and
+        /// the native call must be skipped (multiplayer only). In single player
+        /// the native call runs: `nativeScope` reports that this call opened the
+        /// copy scope around it, which the caller's finalizer closes with
+        /// EndNativeScope. Skipping the native call in single player bypassed
+        /// other mods' prefixes while their postfixes still ran (NANAME Floors
+        /// then nulled the shared designator's entDef, 2026-11-22).
         internal static bool TryIssue(Designator_Build designator, IEnumerable<IntVec3> cells,
-            bool multiCell)
+            bool multiCell, out bool nativeScope)
         {
+            nativeScope = false;
             // Native MP replay may run while this client has another copy tool
             // selected. Only the issuing interface may turn input into a command.
             if (applying != null || (MP.IsInMultiplayer && MpSyncState.IsExecutingSyncCommand)) return false;
@@ -101,8 +111,21 @@ namespace QualityJobs
                 inspired = settings.Inspired, specialist = settings.Specialist,
                 autoBest = settings.AutoBest,
             };
+            if (!MP.IsInMultiplayer)
+            {
+                applying = values;
+                applyingMap = designator.Map;
+                nativeScope = true;
+                return false;
+            }
             Commands.PlaceCopiedConstruction(values);
             return true;
+        }
+
+        internal static void EndNativeScope()
+        {
+            applying = null;
+            applyingMap = null;
         }
 
         /// Synced replay. The map comes from the payload, never from this

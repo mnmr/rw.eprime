@@ -16,6 +16,9 @@ namespace WorkRoles.Core
         private IReadOnlyList<T>? retainedAgainst;
 
         public int Count => items.Count;
+        /// Advances whenever the selected set may have changed; consumers
+        /// key selection-derived caches on it.
+        public int Revision { get; private set; }
         public T? Anchor { get; private set; }
         public T? Focus { get; private set; }
 
@@ -31,6 +34,7 @@ namespace WorkRoles.Core
             single = item;
             Anchor = Focus = item;
             retainedAgainst = null;
+            Revision++;
         }
 
         public void Toggle(T item)
@@ -39,6 +43,7 @@ namespace WorkRoles.Core
             Anchor = Focus = item;
             RefreshSingle();
             retainedAgainst = null;
+            Revision++;
         }
 
         /// Selects every item between the anchor and `item` in `order`. An
@@ -63,6 +68,7 @@ namespace WorkRoles.Core
             Focus = item;
             RefreshSingle();
             retainedAgainst = null;
+            Revision++;
         }
 
         public void SelectAll(IReadOnlyList<T> order)
@@ -70,6 +76,7 @@ namespace WorkRoles.Core
             for (int i = 0; i < order.Count; i++) items.Add(order[i]);
             RefreshSingle();
             retainedAgainst = null;
+            Revision++;
         }
 
         public void Clear()
@@ -78,6 +85,7 @@ namespace WorkRoles.Core
             single = default;
             Anchor = Focus = default;
             retainedAgainst = null;
+            Revision++;
         }
 
         /// Drops selected items no longer in `order`. Allocation-free and a
@@ -91,6 +99,7 @@ namespace WorkRoles.Core
             foreach (T item in items)
                 if (IndexOf(order, item) < 0) scratch.Add(item);
             for (int i = 0; i < scratch.Count; i++) items.Remove(scratch[i]);
+            if (scratch.Count > 0) Revision++;
             scratch.Clear();
             if (Anchor != null && IndexOf(order, Anchor) < 0) Anchor = default;
             if (Focus != null && IndexOf(order, Focus) < 0) Focus = default;

@@ -4,9 +4,9 @@ namespace WorkRoles.Core
 {
     /// Holder demand from a role's two tuning numbers: RequiredTotal =
     /// max(colonyMin, coverage percent of the colony size, rounded half up);
-    /// the direct minimum is min(1, colonyMin) and the rest of the total is
-    /// waivable to training roles. Consumers clamp the total to their capacity
-    /// so the direct minimum survives small colonies.
+    /// the direct minimum is colonyMin itself and only the coverage count
+    /// above it is waivable to training roles. Consumers clamp the total to
+    /// their capacity so the direct minimum survives small colonies.
     public static class RoleDemand
     {
         public static HolderRequirement RequirementFor(
@@ -15,7 +15,7 @@ namespace WorkRoles.Core
             int total = Math.Max(colonyMin,
                 (coverage * Math.Max(0, colonySize) + 50) / 100);
             return new HolderRequirement(
-                total, Math.Max(0, total - Math.Min(1, colonyMin)));
+                total, Math.Max(0, total - Math.Max(0, colonyMin)));
         }
     }
 

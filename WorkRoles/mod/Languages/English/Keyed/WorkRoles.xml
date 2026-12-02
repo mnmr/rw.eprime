@@ -167,9 +167,9 @@ Off: no markers.</WR_OptChipMarkersTip>
   <WR_RecSkillsSection>Skills</WR_RecSkillsSection>
   <WR_RecScalingSection>Assignment Scaling</WR_RecScalingSection>
   <WR_RoleColonyMinLabel>Colony minimum:</WR_RoleColonyMinLabel>
-  <WR_RoleColonyMinTip>Minimum workers to plan for this role's work. Training roles may fill some places: setting this above zero reserves one place for the role itself. The engine uses whichever is larger: this minimum or the worker count from Coverage.</WR_RoleColonyMinTip>
+  <WR_RoleColonyMinTip>Minimum workers who hold this role itself. Training roles never fill these places. The engine uses whichever is larger: this minimum or the worker count from Coverage.</WR_RoleColonyMinTip>
   <WR_RoleCoverageLabel>Coverage:</WR_RoleCoverageLabel>
-  <WR_RoleCoverageTip>Plan for this percentage of the colony, rounded to a whole worker. The engine uses whichever is larger: this number or Colony minimum. Training roles may fill some places.</WR_RoleCoverageTip>
+  <WR_RoleCoverageTip>Plan for this percentage of the colony, rounded to a whole worker. The engine uses whichever is larger: this number or Colony minimum. Training roles may fill the places above Colony minimum.</WR_RoleCoverageTip>
   <WR_RoleCategoryLabel>Colony importance:</WR_RoleCategoryLabel>
   <WR_RoleCategoryTip>How important holding this role is when planning the colony. "Not set" leaves the role unclassified.</WR_RoleCategoryTip>
   <WR_RoleCategoryNone>Not set</WR_RoleCategoryNone>
@@ -454,6 +454,7 @@ The job was not interrupted. This notice is shown once per savegame.</WR_GiverBy
   <!-- Recommended Roles section -->
   <WR_RecommendedRoles>Recommended Roles</WR_RecommendedRoles>
   <WR_AlreadyAssigned>Already assigned</WR_AlreadyAssigned>
+  <WR_NoSharedRecommendations>The selected colonists share no recommendations.</WR_NoSharedRecommendations>
   <WR_WillBeRemoved>Not in recommendation list. Pin roles you want to keep before applying.</WR_WillBeRemoved>
   <WR_RecTipColonyNeed>Colony needs</WR_RecTipColonyNeed>
   <WR_RecTipSkills>Skills considered</WR_RecTipSkills>

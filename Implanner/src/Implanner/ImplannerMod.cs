@@ -39,7 +39,7 @@ namespace Implanner
             Instance = this;
             Settings = GetSettings<ImplannerSettings>();
             ContentRootDir = content.RootDir;
-            new Harmony("EPrime.Implanner").PatchAll();
+            new Harmony("EPrime.Implanner").PatchAll(typeof(ImplannerMod).Assembly);
         }
 
         public override string SettingsCategory() => "Implanner";

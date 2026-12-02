@@ -33,6 +33,9 @@ Wähle zuerst die Kolonisten. Klick wählt einen Namen, Shift-Klick alle zwische
 <!-- l10n:b-9d1cb80ee3d7 -->
 ![Drei ausgewählte Kolonisten](selected-rows.png)
 
+<!-- l10n:selection-follows-game -->
+Die Auswahl wird mit dem Spiel geteilt. Kolonisten, die auf der Karte oder in der Tabelle einer anderen Mod gewählt sind, sind beim Öffnen des Reiters auch hier gewählt. Kolonisten, die du hier wählst, werden auf der Karte ausgewählt, sofern sie sich auf der Karte befinden, die du gerade ansiehst.
+
 <!-- l10n:b-04bce3f932d8 -->
 Ein Palettenklick mit Zusatztaste weist allen die Rolle zu. Die Taste bestimmt ihre Position:
 
@@ -42,4 +45,4 @@ Ein Palettenklick mit Zusatztaste weist allen die Rolle zu. Die Taste bestimmt i
 - Alt-Klick setzt sie an die Position des [Empfehlungssystems](topic:recommendations) für diesen Kolonisten.
 
 <!-- l10n:b-ca2be739e738 -->
-Kolonisten, die die Rolle schon haben, werden übersprungen. Bei Mehrfachauswahl bleibt das [Kolonistenpanel](topic:selected-panel) verborgen; wähle einen einzelnen, um es wieder zu sehen.
+Kolonisten, die die Rolle schon haben, werden übersprungen. Bei Mehrfachauswahl bleibt das [Kolonistenpanel](topic:selected-panel) verborgen. Sind Empfehlungen aktiviert, erscheinen an seiner Stelle die Rollen, die für alle Gewählten empfohlen werden (siehe [Einzelne Rollen übernehmen](topic:cherry-picking)). Wähle einen einzelnen Kolonisten, um das Panel wieder zu sehen.

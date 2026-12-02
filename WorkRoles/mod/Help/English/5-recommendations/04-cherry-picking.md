@@ -18,3 +18,17 @@ remove.
 <!-- l10n:b-a16f70b7ebec -->
 Cherry-picking is the gentlest way to use the engine: take the ideas you
 like and ignore the rest, nothing needs [pinning](topic:pinning) first.
+
+<!-- l10n:shared-heading -->
+## Several colonists at once
+
+<!-- l10n:shared-list -->
+With several colonists selected, the list shows only the roles the engine
+recommends for every one of them and that at least one does not hold yet.
+Click a chip to assign that role to each selected colonist who lacks it.
+Every colonist gets it at the position the engine would choose for that
+colonist.
+
+<!-- l10n:shared-empty -->
+When the selected colonists have no recommendation in common, the list
+says so. Colonists on different maps never share recommendations.

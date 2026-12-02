@@ -33,6 +33,9 @@ Etiketi bıraktığınız yer satırdaki konumunu da seçer; tek sürüklemeyle 
 <!-- l10n:b-9d1cb80ee3d7 -->
 ![Seçilmiş üç kolonici](selected-rows.png)
 
+<!-- l10n:selection-follows-game -->
+Seçim oyunla paylaşılır. Haritada ya da başka bir modun tablosunda seçili olan kolonicilere sekme açıldığında burada da seçili olur. Burada seçtiğiniz kolonicilere, baktığınız haritadaysalar haritada da seçilir.
+
 <!-- l10n:b-04bce3f932d8 -->
 Değiştirici tuşla palet etiketine tıklamak rolü hepsine atar. Tuş, her satırdaki konumu belirler:
 
@@ -42,4 +45,4 @@ Değiştirici tuşla palet etiketine tıklamak rolü hepsine atar. Tuş, her sat
 - Alt+tık, [öneri motorunun](topic:recommendations) o kolonici için seçeceği konuma koyar.
 
 <!-- l10n:b-ca2be739e738 -->
-Role zaten sahip olanlar atlanır. Birkaç kolonici seçiliyken [kolonici paneli](topic:selected-panel) gizlenir; geri getirmek için tek kişiye tıklayın.
+Role zaten sahip olanlar atlanır. Birkaç kolonici seçiliyken [kolonici paneli](topic:selected-panel) gizlenir. Öneriler açıksa, panelin yerini hepsi için önerilen roller alır ([Tek tek rol uygulama](topic:cherry-picking) bölümüne bakın). Paneli geri getirmek için tek bir koloniciye tıklayın.

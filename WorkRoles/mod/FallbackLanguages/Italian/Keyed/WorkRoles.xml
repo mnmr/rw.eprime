@@ -121,9 +121,9 @@
   <WR_RecSkillsSection>Abilità</WR_RecSkillsSection>
   <WR_RecScalingSection>Scala delle assegnazioni</WR_RecScalingSection>
   <WR_RoleColonyMinLabel>Minimo per colonia:</WR_RoleColonyMinLabel>
-  <WR_RoleColonyMinTip>Numero minimo di lavoratori da prevedere per il lavoro di questo ruolo. I ruoli formativi possono occupare alcuni posti: un valore superiore a zero riserva un posto al ruolo stesso. Il sistema usa il valore più alto tra questo minimo e il numero di lavoratori calcolato dalla copertura.</WR_RoleColonyMinTip>
+  <WR_RoleColonyMinTip>Numero minimo di lavoratori che ricoprono questo ruolo stesso. I ruoli formativi non occupano mai questi posti. Il sistema usa il valore più alto tra questo minimo e il numero di lavoratori calcolato dalla copertura.</WR_RoleColonyMinTip>
   <WR_RoleCoverageLabel>Copertura:</WR_RoleCoverageLabel>
-  <WR_RoleCoverageTip>Prevede questa percentuale della colonia, arrotondata a un numero intero di lavoratori. Il sistema usa il valore più alto tra questo numero e il minimo per colonia. I ruoli formativi possono occupare alcuni posti.</WR_RoleCoverageTip>
+  <WR_RoleCoverageTip>Prevede questa percentuale della colonia, arrotondata a un numero intero di lavoratori. Il sistema usa il valore più alto tra questo numero e il minimo per colonia. I ruoli formativi possono occupare i posti oltre il minimo per colonia.</WR_RoleCoverageTip>
   <WR_RoleCategoryLabel>Importanza per la colonia:</WR_RoleCategoryLabel>
   <WR_RoleCategoryTip>Quanto conta avere questo ruolo nella pianificazione della colonia. “Non impostata” lo lascia senza classificazione.</WR_RoleCategoryTip>
   <WR_RoleCategoryNone>Non impostata</WR_RoleCategoryNone>
@@ -685,4 +685,5 @@ Disattivati: nessun marcatore.</WR_OptChipMarkersTip>
   <WR_SelectedActivity>Attività</WR_SelectedActivity>
   <WR_SelectedName>Nome</WR_SelectedName>
   <WR_SelectedTraits>Tratti</WR_SelectedTraits>
+  <WR_NoSharedRecommendations>I coloni selezionati non hanno consigli in comune.</WR_NoSharedRecommendations>
 </LanguageData>

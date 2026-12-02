@@ -33,6 +33,9 @@ Seleziona prima i coloni. Clic su un nome per selezionarne uno, Shift-clic su un
 <!-- l10n:b-9d1cb80ee3d7 -->
 ![Tre coloni selezionati](selected-rows.png)
 
+<!-- l10n:selection-follows-game -->
+La selezione è condivisa con il gioco. I coloni selezionati sulla mappa, o nella tabella di un'altra mod, risultano selezionati qui all'apertura della scheda. I coloni che selezioni qui vengono selezionati anche sulla mappa, purché si trovino sulla mappa che stai visualizzando.
+
 <!-- l10n:b-04bce3f932d8 -->
 Fare clic su una tessera della palette con un tasto modificatore assegna il ruolo a tutti. Il tasto decide la posizione in ogni riga:
 
@@ -42,4 +45,4 @@ Fare clic su una tessera della palette con un tasto modificatore assegna il ruol
 - Alt-clic lo mette nella posizione scelta dal [sistema di consigli](topic:recommendations) per quel colono.
 
 <!-- l10n:b-ca2be739e738 -->
-I coloni che possiedono già il ruolo vengono saltati. Quando sono selezionati più coloni, il [pannello del colono](topic:selected-panel) è nascosto; fai clic su un solo colono per farlo riapparire.
+I coloni che possiedono già il ruolo vengono saltati. Quando sono selezionati più coloni, il [pannello del colono](topic:selected-panel) è nascosto. Se i consigli sono attivi, al suo posto compaiono i ruoli consigliati per tutti loro (vedi [Applicare singoli ruoli](topic:cherry-picking)). Fai clic su un solo colono per far riapparire il pannello.

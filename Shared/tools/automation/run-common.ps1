@@ -125,7 +125,9 @@ function Get-GameLayout {
     }
     if ((Test-Path -LiteralPath (Join-Path $Root 'RimWorld.exe')) -and
         (Test-Path -LiteralPath (Join-Path $Root 'UnityStubs.dll'))) {
-        return [pscustomobject]@{executable='RimWorld.exe';gameVersion='1.7';assetFolders=@('Data','Rendering')}
+        # Rendering exists up to 1.7.5021; later builds ship those assets as a root file.
+        $assets = @('Data', 'Rendering') | Where-Object { Test-Path -LiteralPath (Join-Path $Root $_) -PathType Container }
+        return [pscustomobject]@{executable='RimWorld.exe';gameVersion='1.7';assetFolders=@($assets)}
     }
     if (Test-Path -LiteralPath (Join-Path $Root 'RimWorldWin64.exe')) {
         return [pscustomobject]@{executable='RimWorldWin64.exe';gameVersion='1.6';assetFolders=@('Data','RimWorldWin64_Data','MonoBleedingEdge')}

@@ -8,12 +8,12 @@ title: Rollenoptionen
 ![Die aufgeklappten Rollenoptionen für Schmied](role-options-expanded.png)
 
 <!-- l10n:b-3bf9b89f299d -->
-- **Bedeutung für die Kolonie**: „Wichtig“ setzt die Rolle in der Reihe eines Kolonisten vor gleich stark bewertete Produktionsarbeit; „Optional“ verschiebt sie zum Ende.
-- **Zeitbedarf**: Teilzeitaufgaben stehen vor gleich stark bewerteter Vollzeitarbeit; gelegentliche Lückenfüller kommen zuletzt.
-- **Abzug für wiederholte Hauptverantwortung**: Wirkt dem entgegen, dass ein besonders leistungsfähiger Kolonist bei jeder Rolle zum Hauptverantwortlichen wird. Schalte dies für Rollen aus, bei denen das erwünscht ist.
-- **Skalierung der Zuweisungen**: Das Kolonieminimum legt eine Arbeiterzahl fest; die Abdeckung gibt einen Prozentsatz der Kolonie an, der auf eine ganze Arbeiterzahl gerundet wird. Die Logik verwendet die größere der beiden Zahlen. Trainingsrollen können einige Plätze belegen; ein Kolonieminimum über null reserviert einen Platz für die Zielrolle selbst.
-- **Fertigkeiten**: Arbeitsarten und verwendete, trainierte oder vorausgesetzte Fertigkeiten werden aus den Arbeiten der Rolle abgeleitet. „Fertigkeit hinzufügen“ ergänzt eine zwingende Voraussetzung: Einem Kolonisten, bei dem diese Fertigkeit deaktiviert ist, wird die Rolle niemals empfohlen.
+- **Bedeutung für die Kolonie**: Wichtige Rollen bekommen einen früheren Zuweisungsplatz (höhere Priorität). Optionale Rollen werden Richtung Ende geschoben (niedrigere Priorität).
+- **Zeitbedarf**: Teilzeitaufgaben werden vor Vollzeitarbeit zugewiesen (bei gleicher Priorität); gelegentliche Lückenfüller kommen nach beiden.
+- **Abzug für wiederholte Hauptverantwortung**: Wirkt dem entgegen, dass ein besonders leistungsfähiger Kolonist (die Spitzenwahl der Logik) für jede Rolle ausgewählt wird. Entferne den Abzug für Rollen, die sich auf einem einzelnen Kolonisten bündeln lassen.
+- **Skalierung der Zuweisungen**: Das Kolonieminimum ist die Mindestzahl an Arbeitskräften, die die Rolle direkt zugewiesen bekommen. Ist die Abdeckung größer als das Kolonieminimum, werden zusätzliche Arbeitskräfte einbezogen (die stattdessen eine Trainingsrolle erhalten können).
+- **Fertigkeiten**: Arbeitsarten sowie verwendete, trainierte und vorausgesetzte Fertigkeiten werden aus den Arbeiten der Rolle abgeleitet. „Fertigkeit hinzufügen“ ergänzt eine zwingende Voraussetzung: Einem Kolonisten, bei dem diese Fertigkeit deaktiviert ist, wird die Rolle niemals empfohlen.
 - **Trainingspfad**: Wird in einem [eigenen Thema](topic:training-paths) behandelt.
 
 <!-- l10n:b-3a9a715aea56 -->
-Die vorgegebenen Rollen sind bereits abgestimmt. Mit diesen Optionen passt du sie deinen Vorstellungen an.
+Mit diesen Optionen kannst du die Empfehlungen beeinflussen und an deine Vorstellungen anpassen.

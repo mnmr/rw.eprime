@@ -179,7 +179,7 @@ public class MechanicalWorkerScenarioTests
     public async Task ReplacementKeepsSelectedLearningAndReleasesItWhenTheTargetIsReached()
     {
         var recs = new RecsProjection().WorkType("Crafting", "Crafting", 400, "Craft", "Train");
-        recs.RoleByGiver(1, 2, 0, "Craft");
+        recs.RoleByGiver(1, 1, 100, "Craft");
         recs.RoleByGiver(2, 0, 0, "Train");
         recs.Path(new PathView { Id = 1, RoleIds = { 2, 1 }, BandMins = { 0, 15 }, BandMaxes = { 15, 21 } });
         var master = new PawnView { SkillLevels = { ["Crafting"] = 20 }, CapableWorkTypes = { "Crafting" } };

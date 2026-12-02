@@ -121,9 +121,9 @@
   <WR_RecSkillsSection>Habilidades</WR_RecSkillsSection>
   <WR_RecScalingSection>Escala de asignaciones</WR_RecScalingSection>
   <WR_RoleColonyMinLabel>Mínimo de la colonia:</WR_RoleColonyMinLabel>
-  <WR_RoleColonyMinTip>Mínimo de trabajadores previstos para las tareas de este rol. Los roles de formación pueden cubrir algunos puestos: un valor superior a cero reserva un puesto para el propio rol. El motor usa la cantidad mayor: este mínimo o el número de trabajadores calculado con Cobertura.</WR_RoleColonyMinTip>
+  <WR_RoleColonyMinTip>Mínimo de trabajadores que ocupan este mismo rol. Los roles de formación nunca cubren estos puestos. El motor usa la cantidad mayor: este mínimo o el número de trabajadores calculado con Cobertura.</WR_RoleColonyMinTip>
   <WR_RoleCoverageLabel>Cobertura:</WR_RoleCoverageLabel>
-  <WR_RoleCoverageTip>Prever trabajadores para este porcentaje de la colonia, redondeado a un número entero de trabajadores. El motor usa la cantidad mayor: este número o Mínimo de la colonia. Los roles de formación pueden cubrir algunos puestos.</WR_RoleCoverageTip>
+  <WR_RoleCoverageTip>Prever este porcentaje de la colonia, redondeado a un número entero de trabajadores. El motor usa la cantidad mayor: este número o Mínimo de la colonia. Los roles de formación pueden cubrir los puestos que superen el Mínimo de la colonia.</WR_RoleCoverageTip>
   <WR_RoleCategoryLabel>Importancia para la colonia:</WR_RoleCategoryLabel>
   <WR_RoleCategoryTip>Importancia de cubrir este rol al planificar la colonia. «Sin definir» deja el rol sin clasificar.</WR_RoleCategoryTip>
   <WR_RoleCategoryNone>Sin definir</WR_RoleCategoryNone>
@@ -685,4 +685,5 @@ Desactivado: sin marcadores.</WR_OptChipMarkersTip>
   <WR_SelectedActivity>Actividad</WR_SelectedActivity>
   <WR_SelectedName>Nombre</WR_SelectedName>
   <WR_SelectedTraits>Rasgos</WR_SelectedTraits>
+  <WR_NoSharedRecommendations>Los colonos seleccionados no comparten recomendaciones.</WR_NoSharedRecommendations>
 </LanguageData>
